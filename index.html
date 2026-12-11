@@ -226,8 +226,10 @@
       .result td:last-child { text-align: right; font-family: var(--mono); color: var(--ink); }
       .result .advice { margin: 8px 0 0; font-size: 13px; }
 
-      .pad-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .pad-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
       .pad-actions button { font-size: 13px; padding: 4px 12px; min-height: 36px; }
+      .pad-actions button:disabled { opacity: .55; cursor: wait; }
+      .vibe-status { font-family: var(--mono); font-size: 12px; color: var(--ink-2); flex: 1 1 220px; overflow-wrap: anywhere; }
 
       /* ---------- SteamVR connect section ---------- */
       .svr { margin-bottom: 16px; }
@@ -375,6 +377,7 @@
             <div class="pad-actions">
               <button data-role="btn-trail">清除轨迹</button>
               <button data-role="btn-vibe">震动测试</button>
+              <span class="vibe-status" data-role="vibe-status" aria-live="polite"></span>
             </div>
           </div>
         </section>
@@ -438,6 +441,7 @@
             <div class="pad-actions">
               <button data-role="btn-trail">清除轨迹</button>
               <button data-role="btn-vibe">震动测试</button>
+              <span class="vibe-status" data-role="vibe-status" aria-live="polite"></span>
             </div>
           </div>
         </section>
@@ -456,6 +460,7 @@
             <li><b>触摸原理</b>：扳机、摇杆帽、拇指休息区、A/B/X/Y 键面均为电容感应。扳机触摸靠内部弹簧把感应片连到主板触点——轻触无反应、按下才有反应，往往是这条接触链路（弹簧压力 / 触点氧化）出了问题，而不是感应电路损坏。</li>
             <li><b>触摸计数</b>：清单里的数字是本次会话内该感应面被触摸命中的累计次数，反复轻触/松开可验证是否断续。</li>
             <li><b>浏览器差异</b>：触摸（touched）状态由 Gamepad API / WebXR 提供。Quest 头显浏览器、桌面 Chrome / Edge 直连手柄时走 Gamepad API；PC + SteamVR 时普通网页读不到手柄，必须用上方按钮走 WebXR 会话（头显只作中继放桌上）。个别浏览器只报 pressed 不报 touched 时，触摸清单会显示为不支持。</li>
+            <li><b>震动测试</b>：点手柄卡片下方的「震动测试」会向该手柄发送约 1.3 秒的强振动脉冲串，结果显示在按钮旁：送达、手柄无此接口、或被拒绝的报错原文。指令显示已送达但手柄不振，多为 VD / SteamVR 没有把网页的触觉反馈转发给手柄（游戏内振动正常不代表网页通道也通），其次才是马达或排线本身故障——可换直连（头显浏览器打开本页）再测一次区分。</li>
           </ul>
         </section>
       </div>
@@ -541,12 +546,80 @@
         q(slot, "btn-vibe").addEventListener("click", function () { vibrate(slot); });
       });
 
-      function vibrate(slot) {
-        var gp = currentGamepad(slot);
-        if (!gp && xrSession) gp = xrRaw[slot.side];
-        if (gp && gp.vibrationActuator && gp.vibrationActuator.playEffect) {
-          gp.vibrationActuator.playEffect("dual-rumble", { duration: 350, strongMagnitude: 0.9, weakMagnitude: 0.5 }).catch(function () {});
+      // ---------- haptics ----------
+      // Fire one strong pulse on a gamepad object and record the outcome on the slot.
+      // Returns true when a haptic interface existed (even if the promise later rejects).
+      function firePulse(gp, slot) {
+        if (!gp) return false;
+        var act = gp.vibrationActuator;
+        if (act && act.playEffect) {
+          slot.hapticTried = true;
+          try {
+            var p = act.playEffect("dual-rumble", { duration: 180, startDelay: 0, strongMagnitude: 1.0, weakMagnitude: 1.0 });
+            if (p && p.then) p.then(function () { slot.hapticOk = true; }, function (e) { slot.hapticErr = e; });
+            else slot.hapticOk = true;
+          } catch (e) { slot.hapticErr = e; }
+          return true;
         }
+        // legacy pre-standard interface (older Chromium / Quest browser)
+        var legacy = gp.hapticActuators;
+        if (legacy && legacy.length && legacy[0] && legacy[0].pulse) {
+          slot.hapticTried = true;
+          try {
+            var p2 = legacy[0].pulse(1.0, 180);
+            if (p2 && p2.then) p2.then(function () { slot.hapticOk = true; }, function (e) { slot.hapticErr = e; });
+            else slot.hapticOk = true;
+          } catch (e2) { slot.hapticErr = e2; }
+          return true;
+        }
+        return false;
+      }
+
+      function vibrate(slot) {
+        if (slot.vibing) return;
+        var status = q(slot, "vibe-status");
+        var btn = q(slot, "btn-vibe");
+        if (demoOn) { status.textContent = "演示模式是虚拟手柄，没有真实振动马达。"; return; }
+        var gpNow = (xrSession && xrRaw[slot.side]) || currentGamepad(slot);
+        if (!gpNow) { status.textContent = "该侧手柄未连接，无法测试振动。"; return; }
+
+        slot.vibing = true;
+        slot.hapticOk = false;
+        slot.hapticErr = null;
+        slot.hapticTried = false;
+        slot.hapticUntil = performance.now() + 1300;
+        slot.hapticLast = 0;
+        btn.disabled = true;
+        btn.textContent = "振动中…";
+        status.textContent = "正在向" + (slot.side === "L" ? "左" : "右") + "手柄发送振动脉冲…";
+
+        // Immediate attempt on the freshest object we have. While an XR session is
+        // active, onXRFrame keeps re-firing with each frame's own gamepad object
+        // (some runtimes ignore or reject calls made on stale objects / outside
+        // the frame loop, and a single short pulse is easily swallowed by the
+        // VD / SteamVR forwarding chain).
+        firePulse(gpNow, slot);
+        // Plain Gamepad API path has no XR frame loop: re-pulse on a timer instead.
+        var timer = setInterval(function () {
+          if (performance.now() >= slot.hapticUntil) { clearInterval(timer); return; }
+          if (!xrSession) { var g2 = currentGamepad(slot); if (g2) firePulse(g2, slot); }
+        }, 190);
+
+        setTimeout(function () {
+          slot.vibing = false;
+          btn.disabled = false;
+          btn.textContent = "震动测试";
+          if (slot.hapticOk) {
+            status.textContent = "振动指令已送达手柄" + (xrSession ? "（WebXR 通道）" : "（Gamepad 通道）") + "，刚才应已强振动约 1.3 秒。若手柄完全没振，多为 VD / SteamVR 未转发网页触觉反馈，或该手柄马达 / 排线本身有问题。";
+          } else if (!slot.hapticTried) {
+            status.textContent = "当前连接没有提供振动接口（vibrationActuator 不存在），这条通道测不了振动。";
+          } else if (slot.hapticErr) {
+            var e = slot.hapticErr;
+            status.textContent = "振动指令被拒绝：" + (e.name || "Error") + (e.message ? " · " + e.message : "") + "。把这行报错发我，我按它继续排。";
+          } else {
+            status.textContent = "振动指令已发出，但没有收到执行确认。若手柄没振动，多为运行时（VD / SteamVR）未转发网页触觉反馈。";
+          }
+        }, 1550);
       }
       function currentGamepad(slot) {
         if (slot.srcIndex === null) return null;
@@ -961,6 +1034,13 @@
           seen[side] = true;
           xrRaw[side] = src.gamepad;
           xrPads[side] = xrSnapshot(src, side);
+          // while a vibration test is running on this side, keep pulsing with
+          // this frame's own (fresh) gamepad object
+          var hslot = slots[side];
+          if (hslot.hapticUntil && time < hslot.hapticUntil && time - (hslot.hapticLast || 0) >= 120) {
+            hslot.hapticLast = time;
+            firePulse(src.gamepad, hslot);
+          }
         }
         if (!seen.L) { xrPads.L = null; xrRaw.L = null; }
         if (!seen.R) { xrPads.R = null; xrRaw.R = null; }
