@@ -209,6 +209,10 @@
       .touch-list li.na { opacity: .45; }
       .touch-list .cnt { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
 
+      /* press checklist: same layout as touch, accent colour = physically pressed */
+      .touch-list.press-list li.hit .box { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .touch-list.press-list li.live .box { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ok-bg); }
+
       /* reach checklist */
       .reach { display: flex; flex-wrap: wrap; gap: 6px; }
       .reach span {
@@ -278,6 +282,7 @@
         <span class="step"><span class="n">1</span><span><b>连接</b>：Quest 头显浏览器打开本页；或在 PC 上按下方 SteamVR 步骤连接（头显放桌上中继，不用戴）；桌面 Chrome / Edge 直连时按任意键唤醒手柄</span></span>
         <span class="step"><span class="n">2</span><span><b>测漂移</b>：双手离开摇杆，点下方「开始静止测量」</span></span>
         <span class="step"><span class="n">3</span><span><b>测触摸</b>：手指依次轻放在扳机、摇杆帽、拇指休息区和按键上（只碰不按）</span></span>
+        <span class="step"><span class="n">4</span><span><b>测按下</b>：依次扣满扳机、握紧握把、按下 A/B/X/Y 键，看「按下检测」清单逐项打勾</span></span>
       </div>
 
       <section class="card svr" aria-label="在 PC 上通过 SteamVR 连接">
@@ -358,6 +363,11 @@
             </div>
 
             <div>
+              <p class="sec-title">按下检测 <span class="hint">实际按下按键 · 与触摸区分</span></p>
+              <ul class="touch-list press-list" data-role="presslist"></ul>
+            </div>
+
+            <div>
               <p class="sec-title">按键与模拟量 <span class="hint">灯亮 = 正在被触摸 · 边框绿 = 已按下</span></p>
               <div class="btns" data-role="btns"></div>
             </div>
@@ -422,6 +432,11 @@
             </div>
 
             <div>
+              <p class="sec-title">按下检测 <span class="hint">实际按下按键 · 与触摸区分</span></p>
+              <ul class="touch-list press-list" data-role="presslist"></ul>
+            </div>
+
+            <div>
               <p class="sec-title">按键与模拟量 <span class="hint">灯亮 = 正在被触摸 · 边框绿 = 已按下</span></p>
               <div class="btns" data-role="btns"></div>
             </div>
@@ -459,6 +474,8 @@
             <li><b>中心偏移 vs 抖动</b>：中心偏移大而抖动小，多是电位器磨损/回中不良；抖动 RMS 大，多是触点污染或模块老化跳变。</li>
             <li><b>触摸原理</b>：扳机、摇杆帽、拇指休息区、A/B/X/Y 键面均为电容感应。扳机触摸靠内部弹簧把感应片连到主板触点——轻触无反应、按下才有反应，往往是这条接触链路（弹簧压力 / 触点氧化）出了问题，而不是感应电路损坏。</li>
             <li><b>触摸计数</b>：清单里的数字是本次会话内该感应面被触摸命中的累计次数，反复轻触/松开可验证是否断续。</li>
+            <li><b>按下检测</b>：与触摸清单分开统计，数的是按键从未按下→按下的跳变次数：扳机要扣满、握把要握紧到触发、A/B/X/Y 要实际按到底。只亮触摸不亮按下，多是按键行程/微动开关问题；按下无反应但触摸正常，则是按键开关本身或其走线。Menu / Meta 键绝大多数运行时不向网页暴露，本页不列入清单。</li>
+            <li><b>只识别一边手柄时</b>：SteamVR 会话进行中，「全部已检测设备」区会列出运行时实际送进来的每个原始输入源（左右、profile、是否带 gamepad 数据及按键/轴数）。缺的那只不在列表里 = 运行时根本没送进来（手柄休眠/未被追踪，去 SteamVR 窗口唤醒）；在列表里但对应手柄卡片没读数 = 页面侧问题，断开重连一次会话。</li>
             <li><b>浏览器差异</b>：触摸（touched）状态由 Gamepad API / WebXR 提供。Quest 头显浏览器、桌面 Chrome / Edge 直连手柄时走 Gamepad API；PC + SteamVR 时普通网页读不到手柄，必须用上方按钮走 WebXR 会话（头显只作中继放桌上）。个别浏览器只报 pressed 不报 touched 时，触摸清单会显示为不支持。</li>
             <li><b>震动测试</b>：点手柄卡片下方的「震动测试」会向该手柄发送约 1.3 秒的强振动脉冲串，结果显示在按钮旁：送达、手柄无此接口、或被拒绝的报错原文。指令显示已送达但手柄不振，多为 VD / SteamVR 没有把网页的触觉反馈转发给手柄（游戏内振动正常不代表网页通道也通），其次才是马达或排线本身故障——可换直连（头显浏览器打开本页）再测一次区分。</li>
           </ul>
@@ -495,11 +512,14 @@
           reach: { up: 0, down: 0, left: 0, right: 0 },
           touchSeen: {},         // btnIndex -> count of touch episodes
           touchLive: {},         // btnIndex -> currently touched
+          pressSeen: {},         // btnIndex -> count of press episodes (rising edge)
+          pressLive: {},         // btnIndex -> currently pressed
           measuring: false,
           samples: [],
           result: null,
           btnCells: [],          // built DOM per button index
-          touchRows: {}          // btnIndex -> li element
+          touchRows: {},         // btnIndex -> li element
+          pressRows: {}          // btnIndex -> li element
         };
       }
       var slots = { L: makeSlot("L"), R: makeSlot("R") };
@@ -530,6 +550,19 @@
           [5, side === "L" ? "Y 键面" : "B 键面"]
         ];
       }
+      // physical presses checked in the press checklist: [btnIndex, label, optional]
+      // The optional Menu row (buttons[7] in this page's naming) is only shown
+      // when the connected source actually exposes that many buttons; the
+      // Meta/system button is essentially never exposed to web pages.
+      function pressSurfaces(side) {
+        return [
+          [0, "扳机按下（扣满）", false],
+          [1, "握持按下（握紧）", false],
+          [4, side === "L" ? "X 键按下" : "A 键按下", false],
+          [5, side === "L" ? "Y 键按下" : "B 键按下", false],
+          [7, (side === "L" ? "Menu 键" : "Meta / 系统键") + "（若运行时提供）", true]
+        ];
+      }
 
       // ---------- build touch checklist rows ----------
       Object.keys(slots).forEach(function (k) {
@@ -541,6 +574,15 @@
           li.children[1].textContent = pair[1];
           ul.appendChild(li);
           slot.touchRows[pair[0]] = li;
+        });
+        var pul = q(slot, "presslist");
+        pressSurfaces(slot.side).forEach(function (pair) {
+          var li = document.createElement("li");
+          li.innerHTML = '<span class="box">✓</span><span></span><span class="cnt"></span>';
+          li.children[1].textContent = pair[1];
+          if (pair[2]) li.style.display = "none"; // optional row: revealed only when the source exposes it
+          pul.appendChild(li);
+          slot.pressRows[pair[0]] = li;
         });
         q(slot, "btn-trail").addEventListener("click", function () { slot.trail = []; });
         q(slot, "btn-vibe").addEventListener("click", function () { vibrate(slot); });
@@ -730,6 +772,11 @@
           var nowT = !!b.touched;
           if (nowT && !was) slot.touchSeen[idx] = (slot.touchSeen[idx] || 0) + 1;
           slot.touchLive[idx] = nowT;
+          // press episodes (rising edge of pressed)
+          var wasP = !!slot.pressLive[idx];
+          var nowP = !!b.pressed;
+          if (nowP && !wasP) slot.pressSeen[idx] = (slot.pressSeen[idx] || 0) + 1;
+          slot.pressLive[idx] = nowP;
         });
       }
 
@@ -881,6 +928,18 @@
           li.classList.toggle("live", !!slot.touchLive[idx]);
           li.querySelector(".cnt").textContent = !supported ? "不支持" : ("× " + (slot.touchSeen[idx] || 0));
         });
+
+        // press checklist
+        pressSurfaces(slot.side).forEach(function (pair) {
+          var idx = pair[0];
+          var li = slot.pressRows[idx];
+          var supported = idx < slot.btnCount;
+          if (pair[2]) li.style.display = supported ? "" : "none"; // optional Menu row
+          li.classList.toggle("na", !supported);
+          li.classList.toggle("hit", (slot.pressSeen[idx] || 0) > 0);
+          li.classList.toggle("live", !!slot.pressLive[idx]);
+          li.querySelector(".cnt").textContent = !supported ? "不支持" : ("× " + (slot.pressSeen[idx] || 0));
+        });
       }
 
       function renderOffline(slot) {
@@ -968,7 +1027,7 @@
         [slots.L, slots.R].forEach(function (s) {
           s.trail = []; s.hist = []; s.restPeak = 0;
           s.reach = { up: 0, down: 0, left: 0, right: 0 };
-          s.touchSeen = {}; s.result = null;
+          s.touchSeen = {}; s.pressSeen = {}; s.result = null;
           q(s, "result").classList.remove("show");
           var v = q(s, "verdict");
           v.textContent = "未测量"; v.className = "verdict";
@@ -989,6 +1048,7 @@
       var xrSession = null;
       var xrPads = { L: null, R: null };
       var xrRaw = { L: null, R: null };
+      var xrDiag = []; // per-frame snapshot of session.inputSources for the raw diagnostic list
       var xrGL = null;
       var btnXR = document.getElementById("btn-xr");
       var xrStatus = document.getElementById("xr-status");
@@ -1026,6 +1086,18 @@
         }
         var seen = { L: false, R: false };
         var srcs = xrSession.inputSources;
+        // diagnostic snapshot: every source the runtime delivered, gamepad or not
+        xrDiag = [];
+        for (var d = 0; d < srcs.length; d++) {
+          var ds = srcs[d];
+          xrDiag.push({
+            handedness: ds.handedness || "none",
+            profile: (ds.profiles && ds.profiles[0]) || "(无 profile)",
+            hasGamepad: !!ds.gamepad,
+            btnCount: ds.gamepad && ds.gamepad.buttons ? ds.gamepad.buttons.length : 0,
+            axesCount: ds.gamepad && ds.gamepad.axes ? ds.gamepad.axes.length : 0
+          });
+        }
         for (var i = 0; i < srcs.length; i++) {
           var src = srcs[i];
           if (!src.gamepad) continue;
@@ -1051,6 +1123,7 @@
         xrGL = null;
         xrPads = { L: null, R: null };
         xrRaw = { L: null, R: null };
+        xrDiag = [];
         if (btnXR) btnXR.textContent = "连接 SteamVR 手柄";
         setXRStatus("SteamVR 会话已结束。");
       }
@@ -1093,8 +1166,23 @@
       var rawTick = 0;
       function renderRaw(inputs) {
         if ((rawTick++ % 20) !== 0) return; // ~3x/sec
-        if (!inputs.length) { rawList.textContent = "尚未检测到任何 Gamepad 设备。"; return; }
+        if (!inputs.length && !xrSession) { rawList.textContent = "尚未检测到任何 Gamepad 设备。"; return; }
         rawList.innerHTML = "";
+        if (xrSession) {
+          var head = document.createElement("div");
+          head.className = "gp";
+          var headLines = ["XR 原始输入源诊断（session.inputSources，共 " + xrDiag.length + " 个）"];
+          if (!xrDiag.length) {
+            headLines.push("运行时尚未送入任何输入源——缺手柄时先看这里：列表里没有的那只，就是运行时没送进来。");
+          }
+          xrDiag.forEach(function (s, i) {
+            headLines.push("源 " + i + " · handedness: " + s.handedness + " · profile: " + s.profile +
+              " · gamepad: " + (s.hasGamepad ? ("有（buttons " + s.btnCount + " · axes " + s.axesCount + "）") : "无"));
+          });
+          head.innerHTML = '<div class="axes-line"></div>';
+          head.children[0].textContent = headLines.join("\n");
+          rawList.appendChild(head);
+        }
         inputs.forEach(function (it) {
           var gp = it.gp;
           var div = document.createElement("div");
