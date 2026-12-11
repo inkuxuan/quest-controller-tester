@@ -95,6 +95,17 @@
       .pill.on .dot { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-bg); }
       .pill.demo .dot { background: var(--amber-dot); box-shadow: 0 0 0 3px var(--amber-bg); }
 
+      /* ---------- language switch ---------- */
+      .lang-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; background: var(--panel); flex: none; }
+      .lang-switch button {
+        border: 0; border-radius: 0; background: transparent; color: var(--ink-2);
+        padding: 5px 13px; min-height: 32px; font-size: 13px;
+      }
+      .lang-switch button + button { border-left: 1px solid var(--line); }
+      .lang-switch button:hover { color: var(--ink); }
+      .lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+      .lang-switch button[aria-pressed="true"]:hover { color: var(--accent-ink); }
+
       .guide {
         display: flex; flex-wrap: wrap; gap: 8px 22px;
         border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -269,9 +280,14 @@
   <body>
     <div class="wrap">
       <header class="top">
-        <h1>Quest 手柄漂移与触摸测试
-          <span class="en">QUEST CONTROLLER · STICK DRIFT &amp; CAPACITIVE TOUCH TESTER</span>
+        <h1><span data-i18n="appTitle">Quest 手柄漂移与触摸测试</span>
+          <span class="en" data-i18n="appSubtitle">QUEST CONTROLLER · STICK DRIFT &amp; CAPACITIVE TOUCH TESTER</span>
         </h1>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <div class="statusbar">
           <span class="pill" id="pill-conn"><span class="dot"></span><span id="conn-text">未连接手柄</span></span>
           <span class="pill"><span id="hz-text">— Hz</span></span>
@@ -279,44 +295,44 @@
       </header>
 
       <div class="guide">
-        <span class="step"><span class="n">1</span><span><b>连接</b>：Quest 头显浏览器打开本页；或在 PC 上按下方 SteamVR 步骤连接（头显放桌上中继，不用戴）；桌面 Chrome / Edge 直连时按任意键唤醒手柄</span></span>
-        <span class="step"><span class="n">2</span><span><b>测漂移</b>：双手离开摇杆，点下方「开始静止测量」</span></span>
-        <span class="step"><span class="n">3</span><span><b>测触摸</b>：手指依次轻放在扳机、摇杆帽、拇指休息区和按键上（只碰不按）</span></span>
-        <span class="step"><span class="n">4</span><span><b>测按下</b>：依次扣满扳机、握紧握把、按下摇杆、按下 A/B/X/Y 键，看「按下检测」清单逐项打勾</span></span>
+        <span class="step"><span class="n">1</span><span data-i18n-html="guide1"><b>连接</b>：Quest 头显浏览器打开本页；或在 PC 上按下方 SteamVR 步骤连接（头显放桌上中继，不用戴）；桌面 Chrome / Edge 直连时按任意键唤醒手柄</span></span>
+        <span class="step"><span class="n">2</span><span data-i18n-html="guide2"><b>测漂移</b>：双手离开摇杆，点下方「开始静止测量」</span></span>
+        <span class="step"><span class="n">3</span><span data-i18n-html="guide3"><b>测触摸</b>：手指依次轻放在扳机、摇杆帽、拇指休息区和按键上（只碰不按）</span></span>
+        <span class="step"><span class="n">4</span><span data-i18n-html="guide4"><b>测按下</b>：依次扣满扳机、握紧握把、按下摇杆、按下 A/B/X/Y 键，看「按下检测」清单逐项打勾</span></span>
       </div>
 
-      <section class="card svr" aria-label="在 PC 上通过 SteamVR 连接">
+      <section class="card svr" data-i18n-aria="svrAria" aria-label="在 PC 上通过 SteamVR 连接">
         <div class="svr-head">
-          <h2>在 PC 上连接（SteamVR）· 不用戴头显</h2>
+          <h2 data-i18n="svrTitle">在 PC 上连接（SteamVR）· 不用戴头显</h2>
           <button class="primary" id="btn-xr">连接 SteamVR 手柄</button>
         </div>
-        <p class="svr-lead">本页就是为维修台检测设计的：头显只当作中继放在桌上，你看着 PC 显示器、用手操作手柄，就能完成全部漂移与触摸检测，不需要戴上头显。</p>
+        <p class="svr-lead" data-i18n="svrLead">本页就是为维修台检测设计的：头显只当作中继放在桌上，你看着 PC 显示器、用手操作手柄，就能完成全部漂移与触摸检测，不需要戴上头显。</p>
         <div class="svr-steps">
-          <div><span class="n">1</span><p><b>先连 SteamVR</b>：用 Link 线或 Air Link 把 Quest 连上 PC，启动 SteamVR，在 SteamVR 的<b>桌面窗口</b>里确认左右手柄图标已经亮起（已连接）。</p></div>
-          <div><span class="n">2</span><p><b>头显放桌上防休眠</b>：头显平放桌面即可；怕它休眠断开会话，可贴住镜片之间的接近传感器，或在 Meta Quest Developer Hub 里关闭 Proximity Sensor。</p></div>
-          <div><span class="n">3</span><p><b>点上面的按钮</b>：在桌面 Chrome / Edge 里点「连接 SteamVR 手柄」并允许进入 VR 会话。会话画面在头显里，但本页的摇杆、触摸、按键读数会实时显示在显示器上，照常操作即可。</p></div>
-          <div><span class="n">4</span><p><b>连不上先查运行时</b>：SteamVR 需设为当前 OpenXR 运行时（SteamVR 设置 → 开发人员）。注意：普通网页读不到 SteamVR 的手柄，必须走这条 WebXR 通道，不要只按手柄等它出现在下方 Gamepad 列表里。</p></div>
+          <div><span class="n">1</span><p data-i18n-html="svrStep1"><b>先连 SteamVR</b>：用 Link 线或 Air Link 把 Quest 连上 PC，启动 SteamVR，在 SteamVR 的<b>桌面窗口</b>里确认左右手柄图标已经亮起（已连接）。</p></div>
+          <div><span class="n">2</span><p data-i18n-html="svrStep2"><b>头显放桌上防休眠</b>：头显平放桌面即可；怕它休眠断开会话，可贴住镜片之间的接近传感器，或在 Meta Quest Developer Hub 里关闭 Proximity Sensor。</p></div>
+          <div><span class="n">3</span><p data-i18n-html="svrStep3"><b>点上面的按钮</b>：在桌面 Chrome / Edge 里点「连接 SteamVR 手柄」并允许进入 VR 会话。会话画面在头显里，但本页的摇杆、触摸、按键读数会实时显示在显示器上，照常操作即可。</p></div>
+          <div><span class="n">4</span><p data-i18n-html="svrStep4"><b>连不上先查运行时</b>：SteamVR 需设为当前 OpenXR 运行时（SteamVR 设置 → 开发人员）。注意：普通网页读不到 SteamVR 的手柄，必须走这条 WebXR 通道，不要只按手柄等它出现在下方 Gamepad 列表里。</p></div>
         </div>
         <p class="svr-status" id="xr-status">尚未连接 SteamVR。</p>
       </section>
 
       <div class="toolbar">
         <div class="group">
-          <label for="dz">死区半径</label>
+          <label for="dz" data-i18n="dzLabel">死区半径</label>
           <input type="range" id="dz" min="0" max="0.30" step="0.01" value="0.10" />
           <output id="dz-out">0.10</output>
         </div>
         <div class="group">
-          <label for="axis-pair">摇杆轴</label>
+          <label for="axis-pair" data-i18n="axisLabel">摇杆轴</label>
           <select id="axis-pair">
-            <option value="auto" selected>自动（优先轴 2/3）</option>
-            <option value="23">轴 2 / 3</option>
-            <option value="01">轴 0 / 1</option>
+            <option value="auto" selected data-i18n="axisAuto">自动（优先轴 2/3）</option>
+            <option value="23" data-i18n="axis23">轴 2 / 3</option>
+            <option value="01" data-i18n="axis01">轴 0 / 1</option>
           </select>
         </div>
         <div class="group">
           <button class="primary" id="btn-measure">开始静止测量（10 秒）</button>
-          <button id="btn-reset">重置全部统计</button>
+          <button id="btn-reset" data-i18n="btnReset">重置全部统计</button>
           <button id="btn-demo" aria-pressed="false">演示模式</button>
         </div>
         <div class="progress" id="measure-progress"><i></i></div>
@@ -324,13 +340,13 @@
 
       <div class="pads">
         <!-- LEFT -->
-        <section class="pad off" id="pad-L" aria-label="左手柄">
+        <section class="pad off" id="pad-L" data-i18n-aria="padLeft" aria-label="左手柄">
           <div class="pad-head">
-            <h2>左手柄<span class="side-en">LEFT</span></h2>
+            <h2><span data-i18n="padLeft">左手柄</span><span class="side-en">LEFT</span></h2>
             <span class="verdict" data-role="verdict">未测量</span>
             <span class="pad-id" data-role="padid"></span>
           </div>
-          <div class="offline">等待左手柄连接…<br />按下任意按键或扣动扳机唤醒</div>
+          <div class="offline" data-i18n-html="offlineL">等待左手柄连接…<br />按下任意按键或扣动扳机唤醒</div>
           <div class="pad-body">
             <div class="stick-row">
               <figure class="scope">
@@ -338,17 +354,17 @@
               </figure>
               <div class="readouts">
                 <div class="ro-grid">
-                  <div class="ro"><div class="k">摇杆 X</div><div class="v" data-role="rx">0.000</div></div>
-                  <div class="ro"><div class="k">摇杆 Y</div><div class="v" data-role="ry">0.000</div></div>
-                  <div class="ro"><div class="k">偏移半径 r</div><div class="v" data-role="rr">0.000</div></div>
-                  <div class="ro"><div class="k">静止峰值 r</div><div class="v" data-role="rpeak">0.000</div></div>
+                  <div class="ro"><div class="k" data-i18n="roX">摇杆 X</div><div class="v" data-role="rx">0.000</div></div>
+                  <div class="ro"><div class="k" data-i18n="roY">摇杆 Y</div><div class="v" data-role="ry">0.000</div></div>
+                  <div class="ro"><div class="k" data-i18n="roR">偏移半径 r</div><div class="v" data-role="rr">0.000</div></div>
+                  <div class="ro"><div class="k" data-i18n="roPeak">静止峰值 r</div><div class="v" data-role="rpeak">0.000</div></div>
                 </div>
                 <div class="strip-wrap">
-                  <div class="k"><span>半径 r · 最近 12 秒</span><span class="mono" data-role="strip-max">max 0.00</span></div>
+                  <div class="k"><span data-i18n="stripLabel">半径 r · 最近 12 秒</span><span class="mono" data-role="strip-max">max 0.00</span></div>
                   <canvas class="strip-c" data-role="strip" width="300" height="44"></canvas>
                 </div>
                 <div>
-                  <p class="sec-title">行程检查 <span class="hint">把摇杆推满一圈</span></p>
+                  <p class="sec-title"><span data-i18n="reachTitle">行程检查</span> <span class="hint" data-i18n="reachHint">把摇杆推满一圈</span></p>
                   <div class="reach" data-role="reach">
                     <span data-dir="up">↑ 上 0.00</span><span data-dir="down">↓ 下 0.00</span>
                     <span data-dir="left">← 左 0.00</span><span data-dir="right">→ 右 0.00</span>
@@ -358,34 +374,34 @@
             </div>
 
             <div>
-              <p class="sec-title">触摸检测 <span class="hint">电容感应面 · 只轻触、不要按下</span></p>
+              <p class="sec-title"><span data-i18n="touchTitle">触摸检测</span> <span class="hint" data-i18n="touchHint">电容感应面 · 只轻触、不要按下</span></p>
               <ul class="touch-list" data-role="touchlist"></ul>
             </div>
 
             <div>
-              <p class="sec-title">按下检测 <span class="hint">实际按下按键 · 与触摸区分</span></p>
+              <p class="sec-title"><span data-i18n="pressTitle">按下检测</span> <span class="hint" data-i18n="pressHint">实际按下按键 · 与触摸区分</span></p>
               <ul class="touch-list press-list" data-role="presslist"></ul>
             </div>
 
             <div>
-              <p class="sec-title">按键与模拟量 <span class="hint">灯亮 = 正在被触摸 · 边框绿 = 已按下</span></p>
+              <p class="sec-title"><span data-i18n="btnsTitle">按键与模拟量</span> <span class="hint" data-i18n="btnsHint">灯亮 = 正在被触摸 · 边框绿 = 已按下</span></p>
               <div class="btns" data-role="btns"></div>
             </div>
 
             <div class="result" data-role="result">
-              <h3>静止测量结果</h3>
+              <h3 data-i18n="resultTitle">静止测量结果</h3>
               <table>
-                <tr><td>中心偏移（平均位置）</td><td data-role="res-offset">—</td></tr>
-                <tr><td>最大偏移半径</td><td data-role="res-max">—</td></tr>
-                <tr><td>抖动 RMS（静止噪声）</td><td data-role="res-rms">—</td></tr>
-                <tr><td>超出死区的采样占比</td><td data-role="res-out">—</td></tr>
-                <tr><td>采样数</td><td data-role="res-n">—</td></tr>
+                <tr><td data-i18n="resOffset">中心偏移（平均位置）</td><td data-role="res-offset">—</td></tr>
+                <tr><td data-i18n="resMax">最大偏移半径</td><td data-role="res-max">—</td></tr>
+                <tr><td data-i18n="resRms">抖动 RMS（静止噪声）</td><td data-role="res-rms">—</td></tr>
+                <tr><td data-i18n="resOut">超出死区的采样占比</td><td data-role="res-out">—</td></tr>
+                <tr><td data-i18n="resN">采样数</td><td data-role="res-n">—</td></tr>
               </table>
               <p class="advice" data-role="res-advice"></p>
             </div>
 
             <div class="pad-actions">
-              <button data-role="btn-trail">清除轨迹</button>
+              <button data-role="btn-trail" data-i18n="btnTrail">清除轨迹</button>
               <button data-role="btn-vibe">震动测试</button>
               <span class="vibe-status" data-role="vibe-status" aria-live="polite"></span>
             </div>
@@ -393,13 +409,13 @@
         </section>
 
         <!-- RIGHT -->
-        <section class="pad off" id="pad-R" aria-label="右手柄">
+        <section class="pad off" id="pad-R" data-i18n-aria="padRight" aria-label="右手柄">
           <div class="pad-head">
-            <h2>右手柄<span class="side-en">RIGHT</span></h2>
+            <h2><span data-i18n="padRight">右手柄</span><span class="side-en">RIGHT</span></h2>
             <span class="verdict" data-role="verdict">未测量</span>
             <span class="pad-id" data-role="padid"></span>
           </div>
-          <div class="offline">等待右手柄连接…<br />按下任意按键或扣动扳机唤醒</div>
+          <div class="offline" data-i18n-html="offlineR">等待右手柄连接…<br />按下任意按键或扣动扳机唤醒</div>
           <div class="pad-body">
             <div class="stick-row">
               <figure class="scope">
@@ -407,17 +423,17 @@
               </figure>
               <div class="readouts">
                 <div class="ro-grid">
-                  <div class="ro"><div class="k">摇杆 X</div><div class="v" data-role="rx">0.000</div></div>
-                  <div class="ro"><div class="k">摇杆 Y</div><div class="v" data-role="ry">0.000</div></div>
-                  <div class="ro"><div class="k">偏移半径 r</div><div class="v" data-role="rr">0.000</div></div>
-                  <div class="ro"><div class="k">静止峰值 r</div><div class="v" data-role="rpeak">0.000</div></div>
+                  <div class="ro"><div class="k" data-i18n="roX">摇杆 X</div><div class="v" data-role="rx">0.000</div></div>
+                  <div class="ro"><div class="k" data-i18n="roY">摇杆 Y</div><div class="v" data-role="ry">0.000</div></div>
+                  <div class="ro"><div class="k" data-i18n="roR">偏移半径 r</div><div class="v" data-role="rr">0.000</div></div>
+                  <div class="ro"><div class="k" data-i18n="roPeak">静止峰值 r</div><div class="v" data-role="rpeak">0.000</div></div>
                 </div>
                 <div class="strip-wrap">
-                  <div class="k"><span>半径 r · 最近 12 秒</span><span class="mono" data-role="strip-max">max 0.00</span></div>
+                  <div class="k"><span data-i18n="stripLabel">半径 r · 最近 12 秒</span><span class="mono" data-role="strip-max">max 0.00</span></div>
                   <canvas class="strip-c" data-role="strip" width="300" height="44"></canvas>
                 </div>
                 <div>
-                  <p class="sec-title">行程检查 <span class="hint">把摇杆推满一圈</span></p>
+                  <p class="sec-title"><span data-i18n="reachTitle">行程检查</span> <span class="hint" data-i18n="reachHint">把摇杆推满一圈</span></p>
                   <div class="reach" data-role="reach">
                     <span data-dir="up">↑ 上 0.00</span><span data-dir="down">↓ 下 0.00</span>
                     <span data-dir="left">← 左 0.00</span><span data-dir="right">→ 右 0.00</span>
@@ -427,34 +443,34 @@
             </div>
 
             <div>
-              <p class="sec-title">触摸检测 <span class="hint">电容感应面 · 只轻触、不要按下</span></p>
+              <p class="sec-title"><span data-i18n="touchTitle">触摸检测</span> <span class="hint" data-i18n="touchHint">电容感应面 · 只轻触、不要按下</span></p>
               <ul class="touch-list" data-role="touchlist"></ul>
             </div>
 
             <div>
-              <p class="sec-title">按下检测 <span class="hint">实际按下按键 · 与触摸区分</span></p>
+              <p class="sec-title"><span data-i18n="pressTitle">按下检测</span> <span class="hint" data-i18n="pressHint">实际按下按键 · 与触摸区分</span></p>
               <ul class="touch-list press-list" data-role="presslist"></ul>
             </div>
 
             <div>
-              <p class="sec-title">按键与模拟量 <span class="hint">灯亮 = 正在被触摸 · 边框绿 = 已按下</span></p>
+              <p class="sec-title"><span data-i18n="btnsTitle">按键与模拟量</span> <span class="hint" data-i18n="btnsHint">灯亮 = 正在被触摸 · 边框绿 = 已按下</span></p>
               <div class="btns" data-role="btns"></div>
             </div>
 
             <div class="result" data-role="result">
-              <h3>静止测量结果</h3>
+              <h3 data-i18n="resultTitle">静止测量结果</h3>
               <table>
-                <tr><td>中心偏移（平均位置）</td><td data-role="res-offset">—</td></tr>
-                <tr><td>最大偏移半径</td><td data-role="res-max">—</td></tr>
-                <tr><td>抖动 RMS（静止噪声）</td><td data-role="res-rms">—</td></tr>
-                <tr><td>超出死区的采样占比</td><td data-role="res-out">—</td></tr>
-                <tr><td>采样数</td><td data-role="res-n">—</td></tr>
+                <tr><td data-i18n="resOffset">中心偏移（平均位置）</td><td data-role="res-offset">—</td></tr>
+                <tr><td data-i18n="resMax">最大偏移半径</td><td data-role="res-max">—</td></tr>
+                <tr><td data-i18n="resRms">抖动 RMS（静止噪声）</td><td data-role="res-rms">—</td></tr>
+                <tr><td data-i18n="resOut">超出死区的采样占比</td><td data-role="res-out">—</td></tr>
+                <tr><td data-i18n="resN">采样数</td><td data-role="res-n">—</td></tr>
               </table>
               <p class="advice" data-role="res-advice"></p>
             </div>
 
             <div class="pad-actions">
-              <button data-role="btn-trail">清除轨迹</button>
+              <button data-role="btn-trail" data-i18n="btnTrail">清除轨迹</button>
               <button data-role="btn-vibe">震动测试</button>
               <span class="vibe-status" data-role="vibe-status" aria-live="polite"></span>
             </div>
@@ -464,30 +480,292 @@
 
       <div class="lower">
         <section class="card">
-          <h2>全部已检测设备（原始数据）</h2>
+          <h2 data-i18n="rawTitle">全部已检测设备（原始数据）</h2>
           <div class="raw-list" id="raw-list">尚未检测到任何 Gamepad 设备。</div>
         </section>
         <section class="card">
-          <h2>判读说明</h2>
+          <h2 data-i18n="notesTitle">判读说明</h2>
           <ul class="notes">
-            <li><b>漂移判读</b>：静止时最大偏移半径 &lt; 0.10 正常；0.10–0.20 轻微漂移（游戏内加大死区可掩盖）；&gt; 0.20 明显漂移，建议更换摇杆模块。</li>
-            <li><b>中心偏移 vs 抖动</b>：中心偏移大而抖动小，多是电位器磨损/回中不良；抖动 RMS 大，多是触点污染或模块老化跳变。</li>
-            <li><b>触摸原理</b>：扳机、摇杆帽、拇指休息区、A/B/X/Y 键面均为电容感应。扳机触摸靠内部弹簧把感应片连到主板触点——轻触无反应、按下才有反应，往往是这条接触链路（弹簧压力 / 触点氧化）出了问题，而不是感应电路损坏。</li>
-            <li><b>触摸计数</b>：清单里的数字是本次会话内该感应面被触摸命中的累计次数，反复轻触/松开可验证是否断续。</li>
-            <li><b>按下检测</b>：与触摸清单分开统计，数的是按键从未按下→按下的跳变次数：扳机要扣满、握把要握紧到触发、摇杆要按到底（L3/R3 点击）、A/B/X/Y 要实际按到底。只亮触摸不亮按下，多是按键行程/微动开关问题；按下无反应但触摸正常，则是按键开关本身或其走线。Menu / Meta 键绝大多数运行时不向网页暴露，本页不列入清单。</li>
-            <li><b>只识别一边手柄时</b>：SteamVR 会话进行中，「全部已检测设备」区会列出运行时实际送进来的每个原始输入源（左右、profile、是否带 gamepad 数据及按键/轴数）。缺的那只不在列表里 = 运行时根本没送进来（手柄休眠/未被追踪，去 SteamVR 窗口唤醒）；在列表里但对应手柄卡片没读数 = 页面侧问题，断开重连一次会话。</li>
-            <li><b>浏览器差异</b>：触摸（touched）状态由 Gamepad API / WebXR 提供。Quest 头显浏览器、桌面 Chrome / Edge 直连手柄时走 Gamepad API；PC + SteamVR 时普通网页读不到手柄，必须用上方按钮走 WebXR 会话（头显只作中继放桌上）。个别浏览器只报 pressed 不报 touched 时，触摸清单会显示为不支持。</li>
-            <li><b>震动测试</b>：点手柄卡片下方的「震动测试」会向该手柄发送约 1.3 秒的强振动脉冲串，结果显示在按钮旁：送达、手柄无此接口、或被拒绝的报错原文。指令显示已送达但手柄不振，多为 VD / SteamVR 没有把网页的触觉反馈转发给手柄（游戏内振动正常不代表网页通道也通），其次才是马达或排线本身故障——可换直连（头显浏览器打开本页）再测一次区分。</li>
+            <li data-i18n-html="note1"><b>漂移判读</b>：静止时最大偏移半径 &lt; 0.10 正常；0.10–0.20 轻微漂移（游戏内加大死区可掩盖）；&gt; 0.20 明显漂移，建议更换摇杆模块。</li>
+            <li data-i18n-html="note2"><b>中心偏移 vs 抖动</b>：中心偏移大而抖动小，多是电位器磨损/回中不良；抖动 RMS 大，多是触点污染或模块老化跳变。</li>
+            <li data-i18n-html="note3"><b>触摸原理</b>：扳机、摇杆帽、拇指休息区、A/B/X/Y 键面均为电容感应。扳机触摸靠内部弹簧把感应片连到主板触点——轻触无反应、按下才有反应，往往是这条接触链路（弹簧压力 / 触点氧化）出了问题，而不是感应电路损坏。</li>
+            <li data-i18n-html="note4"><b>触摸计数</b>：清单里的数字是本次会话内该感应面被触摸命中的累计次数，反复轻触/松开可验证是否断续。</li>
+            <li data-i18n-html="note5"><b>按下检测</b>：与触摸清单分开统计，数的是按键从未按下→按下的跳变次数：扳机要扣满、握把要握紧到触发、摇杆要按到底（L3/R3 点击）、A/B/X/Y 要实际按到底。只亮触摸不亮按下，多是按键行程/微动开关问题；按下无反应但触摸正常，则是按键开关本身或其走线。Menu / Meta 键绝大多数运行时不向网页暴露，本页不列入清单。</li>
+            <li data-i18n-html="note6"><b>只识别一边手柄时</b>：SteamVR 会话进行中，「全部已检测设备」区会列出运行时实际送进来的每个原始输入源（左右、profile、是否带 gamepad 数据及按键/轴数）。缺的那只不在列表里 = 运行时根本没送进来（手柄休眠/未被追踪，去 SteamVR 窗口唤醒）；在列表里但对应手柄卡片没读数 = 页面侧问题，断开重连一次会话。</li>
+            <li data-i18n-html="note7"><b>浏览器差异</b>：触摸（touched）状态由 Gamepad API / WebXR 提供。Quest 头显浏览器、桌面 Chrome / Edge 直连手柄时走 Gamepad API；PC + SteamVR 时普通网页读不到手柄，必须用上方按钮走 WebXR 会话（头显只作中继放桌上）。个别浏览器只报 pressed 不报 touched 时，触摸清单会显示为不支持。</li>
+            <li data-i18n-html="note8"><b>震动测试</b>：点手柄卡片下方的「震动测试」会向该手柄发送约 1.3 秒的强振动脉冲串，结果显示在按钮旁：送达、手柄无此接口、或被拒绝的报错原文。指令显示已送达但手柄不振，多为 VD / SteamVR 没有把网页的触觉反馈转发给手柄（游戏内振动正常不代表网页通道也通），其次才是马达或排线本身故障——可换直连（头显浏览器打开本页）再测一次区分。</li>
           </ul>
         </section>
       </div>
 
-      <footer>INKUTECH REPAIR BENCH · GAMEPAD API · 数据仅在本页实时显示，不上传</footer>
+      <footer data-i18n="footer">INKUTECH REPAIR BENCH · GAMEPAD API · 数据仅在本页实时显示，不上传</footer>
     </div>
 
     <script>
     (function () {
       "use strict";
+
+      // ---------- i18n ----------
+      var I18N = {
+        docTitle: { zh: "Quest 手柄漂移与触摸测试", ja: "Quest コントローラーのドリフト＆タッチ テスト", en: "Quest Controller Drift & Touch Test" },
+        appTitle: { zh: "Quest 手柄漂移与触摸测试", ja: "Quest コントローラーのドリフト＆タッチ テスト", en: "Quest Controller Drift & Touch Test" },
+        appSubtitle: { zh: "QUEST CONTROLLER · STICK DRIFT & CAPACITIVE TOUCH TESTER", ja: "QUEST コントローラー · スティックドリフト＆静電タッチ テスター", en: "QUEST CONTROLLER · STICK DRIFT & CAPACITIVE TOUCH TESTER" },
+        guide1: { zh: "<b>连接</b>：Quest 头显浏览器打开本页；或在 PC 上按下方 SteamVR 步骤连接（头显放桌上中继，不用戴）；桌面 Chrome / Edge 直连时按任意键唤醒手柄",
+                  ja: "<b>接続</b>：Quest のブラウザでこのページを開く。または PC で下の SteamVR 手順で接続（ヘッドセットは中継として机に置くだけでOK）。デスクトップ Chrome / Edge の直接接続では任意のボタンを押してコントローラーを起こす",
+                  en: "<b>Connect</b>: open this page in the Quest headset browser, or connect on a PC via the SteamVR steps below (the headset just sits on the desk as a relay — no need to wear it). With a direct desktop Chrome / Edge connection, press any button to wake the controller" },
+        guide2: { zh: "<b>测漂移</b>：双手离开摇杆，点下方「开始静止测量」",
+                  ja: "<b>ドリフト測定</b>：スティックから手を離し、下の「静止測定を開始」をクリック",
+                  en: "<b>Measure drift</b>: take your hands off the sticks and click “Start rest measurement” below" },
+        guide3: { zh: "<b>测触摸</b>：手指依次轻放在扳机、摇杆帽、拇指休息区和按键上（只碰不按）",
+                  ja: "<b>タッチ確認</b>：トリガー、スティックキャップ、サムレスト、各ボタンに指を順に軽く置く（触れるだけ、押さない）",
+                  en: "<b>Test touch</b>: rest a finger lightly on the trigger, stick cap, thumb rest and buttons in turn (touch only — don't press)" },
+        guide4: { zh: "<b>测按下</b>：依次扣满扳机、握紧握把、按下摇杆、按下 A/B/X/Y 键，看「按下检测」清单逐项打勾",
+                  ja: "<b>押下確認</b>：トリガーを引き切り、グリップを握り込み、スティックを押し込み、A/B/X/Y ボタンを押し、「押下検出」リストが順にチェックされるか確認",
+                  en: "<b>Test presses</b>: fully pull the trigger, squeeze the grip, click the stick and press A/B/X/Y — watch the “Press detection” list tick off item by item" },
+        svrAria: { zh: "在 PC 上通过 SteamVR 连接", ja: "PC で SteamVR 経由で接続", en: "Connect via SteamVR on PC" },
+        svrTitle: { zh: "在 PC 上连接（SteamVR）· 不用戴头显", ja: "PC で接続（SteamVR）· ヘッドセット不要", en: "Connect on PC (SteamVR) · no need to wear the headset" },
+        svrLead: { zh: "本页就是为维修台检测设计的：头显只当作中继放在桌上，你看着 PC 显示器、用手操作手柄，就能完成全部漂移与触摸检测，不需要戴上头显。",
+                   ja: "このページは修理ベンチでの検査用に設計されています。ヘッドセットは中継として机に置くだけで、PC のモニターを見ながら手でコントローラーを操作すれば、ドリフトとタッチの全検査ができます。ヘッドセットを被る必要はありません。",
+                   en: "This page is designed for repair-bench testing: the headset only acts as a relay sitting on your desk. Watch the PC monitor and work the controllers by hand to run the full drift and touch checks — no need to wear the headset." },
+        svrStep1: { zh: "<b>先连 SteamVR</b>：用 Link 线或 Air Link 把 Quest 连上 PC，启动 SteamVR，在 SteamVR 的<b>桌面窗口</b>里确认左右手柄图标已经亮起（已连接）。",
+                    ja: "<b>まず SteamVR を接続</b>：Link ケーブルまたは Air Link で Quest を PC に接続し、SteamVR を起動。SteamVR の<b>デスクトップウィンドウ</b>で左右コントローラーのアイコンが点灯（接続済み）していることを確認。",
+                    en: "<b>Connect SteamVR first</b>: connect the Quest to the PC with a Link cable or Air Link, start SteamVR, and in SteamVR's <b>desktop window</b> confirm both controller icons are lit (connected)." },
+        svrStep2: { zh: "<b>头显放桌上防休眠</b>：头显平放桌面即可；怕它休眠断开会话，可贴住镜片之间的接近传感器，或在 Meta Quest Developer Hub 里关闭 Proximity Sensor。",
+                    ja: "<b>ヘッドセットは机に置いてスリープ防止</b>：ヘッドセットを机に平置きするだけでOK。セッションがスリープで切れるのが心配なら、レンズ間の近接センサーを塞ぐか、Meta Quest Developer Hub で Proximity Sensor を無効化。",
+                    en: "<b>Headset on the desk, kept awake</b>: just lay the headset flat on the desk. If you're worried it will sleep and drop the session, cover the proximity sensor between the lenses, or disable the Proximity Sensor in Meta Quest Developer Hub." },
+        svrStep3: { zh: "<b>点上面的按钮</b>：在桌面 Chrome / Edge 里点「连接 SteamVR 手柄」并允许进入 VR 会话。会话画面在头显里，但本页的摇杆、触摸、按键读数会实时显示在显示器上，照常操作即可。",
+                    ja: "<b>上のボタンをクリック</b>：デスクトップ Chrome / Edge で「SteamVR コントローラーを接続」をクリックし、VR セッションへの入室を許可。セッション映像はヘッドセット内ですが、このページのスティック・タッチ・ボタンの読み取り値はモニターにリアルタイム表示されるので、そのまま操作できます。",
+                    en: "<b>Click the button above</b>: in desktop Chrome / Edge, click “Connect SteamVR controllers” and allow the VR session. The session view is inside the headset, but this page's stick, touch and button readings show live on your monitor — just operate as usual." },
+        svrStep4: { zh: "<b>连不上先查运行时</b>：SteamVR 需设为当前 OpenXR 运行时（SteamVR 设置 → 开发人员）。注意：普通网页读不到 SteamVR 的手柄，必须走这条 WebXR 通道，不要只按手柄等它出现在下方 Gamepad 列表里。",
+                    ja: "<b>接続できないときはランタイムを確認</b>：SteamVR を現在の OpenXR ランタイムに設定（SteamVR 設定 → 開発者）。注意：通常のウェブページからは SteamVR のコントローラーを読めないため、必ずこの WebXR 経路を使うこと。下の Gamepad リストに現れるのをボタン押しで待たないでください。",
+                    en: "<b>If it won't connect, check the runtime</b>: set SteamVR as the current OpenXR runtime (SteamVR Settings → Developer). Note: a regular web page cannot read SteamVR controllers — you must use this WebXR path. Don't just press buttons and wait for them to appear in the Gamepad list below." },
+        dzLabel: { zh: "死区半径", ja: "デッドゾーン半径", en: "Deadzone radius" },
+        axisLabel: { zh: "摇杆轴", ja: "スティック軸", en: "Stick axes" },
+        axisAuto: { zh: "自动（优先轴 2/3）", ja: "自動（軸 2/3 を優先）", en: "Auto (prefer axes 2/3)" },
+        axis23: { zh: "轴 2 / 3", ja: "軸 2 / 3", en: "Axes 2 / 3" },
+        axis01: { zh: "轴 0 / 1", ja: "軸 0 / 1", en: "Axes 0 / 1" },
+        btnMeasure: { zh: "开始静止测量（10 秒）", ja: "静止測定を開始（10 秒）", en: "Start rest measurement (10 s)" },
+        btnMeasuring: { zh: "测量中… 请勿触碰摇杆", ja: "測定中… スティックに触れないでください", en: "Measuring… don't touch the sticks" },
+        btnReset: { zh: "重置全部统计", ja: "すべての統計をリセット", en: "Reset all stats" },
+        btnDemo: { zh: "演示模式", ja: "デモモード", en: "Demo mode" },
+        btnDemoOn: { zh: "演示模式（开）", ja: "デモモード（オン）", en: "Demo mode (on)" },
+        padLeft: { zh: "左手柄", ja: "左コントローラー", en: "Left controller" },
+        padRight: { zh: "右手柄", ja: "右コントローラー", en: "Right controller" },
+        offlineL: { zh: "等待左手柄连接…<br />按下任意按键或扣动扳机唤醒",
+                    ja: "左コントローラーの接続を待っています…<br />任意のボタンを押すかトリガーを引いて起こしてください",
+                    en: "Waiting for the left controller…<br />Press any button or pull the trigger to wake it" },
+        offlineR: { zh: "等待右手柄连接…<br />按下任意按键或扣动扳机唤醒",
+                    ja: "右コントローラーの接続を待っています…<br />任意のボタンを押すかトリガーを引いて起こしてください",
+                    en: "Waiting for the right controller…<br />Press any button or pull the trigger to wake it" },
+        roX: { zh: "摇杆 X", ja: "スティック X", en: "Stick X" },
+        roY: { zh: "摇杆 Y", ja: "スティック Y", en: "Stick Y" },
+        roR: { zh: "偏移半径 r", ja: "オフセット半径 r", en: "Offset radius r" },
+        roPeak: { zh: "静止峰值 r", ja: "静止ピーク r", en: "Rest peak r" },
+        stripLabel: { zh: "半径 r · 最近 12 秒", ja: "半径 r · 直近 12 秒", en: "Radius r · last 12 s" },
+        reachTitle: { zh: "行程检查", ja: "ストローク確認", en: "Travel check" },
+        reachHint: { zh: "把摇杆推满一圈", ja: "スティックを一周いっぱいに倒す", en: "Push the stick in a full circle" },
+        touchTitle: { zh: "触摸检测", ja: "タッチ検出", en: "Touch detection" },
+        touchHint: { zh: "电容感应面 · 只轻触、不要按下", ja: "静電センサー面 · 軽く触れるだけ、押さない", en: "Capacitive surfaces · touch lightly, don't press" },
+        pressTitle: { zh: "按下检测", ja: "押下検出", en: "Press detection" },
+        pressHint: { zh: "实际按下按键 · 与触摸区分", ja: "実際にボタンを押す · タッチとは別", en: "Actual button presses · separate from touch" },
+        btnsTitle: { zh: "按键与模拟量", ja: "ボタンとアナログ値", en: "Buttons & analog values" },
+        btnsHint: { zh: "灯亮 = 正在被触摸 · 边框绿 = 已按下", ja: "ランプ点灯 = タッチ中 · 緑枠 = 押下中", en: "Lamp on = being touched · green border = pressed" },
+        resultTitle: { zh: "静止测量结果", ja: "静止測定の結果", en: "Rest measurement result" },
+        resOffset: { zh: "中心偏移（平均位置）", ja: "中心オフセット（平均位置）", en: "Center offset (mean position)" },
+        resMax: { zh: "最大偏移半径", ja: "最大オフセット半径", en: "Max offset radius" },
+        resRms: { zh: "抖动 RMS（静止噪声）", ja: "ジッター RMS（静止ノイズ）", en: "Jitter RMS (rest noise)" },
+        resOut: { zh: "超出死区的采样占比", ja: "デッドゾーンを超えたサンプルの割合", en: "Samples outside deadzone" },
+        resN: { zh: "采样数", ja: "サンプル数", en: "Samples" },
+        resOffsetFmt: { zh: "（x {x}, y {y}）", ja: "（x {x}, y {y}）", en: " (x {x}, y {y})" },
+        btnTrail: { zh: "清除轨迹", ja: "軌跡をクリア", en: "Clear trail" },
+        btnVibe: { zh: "震动测试", ja: "振動テスト", en: "Vibration test" },
+        btnVibing: { zh: "振动中…", ja: "振動中…", en: "Vibrating…" },
+        rawTitle: { zh: "全部已检测设备（原始数据）", ja: "検出された全デバイス（生データ）", en: "All detected devices (raw data)" },
+        notesTitle: { zh: "判读说明", ja: "判定の読み方", en: "How to read the results" },
+        footer: { zh: "INKUTECH REPAIR BENCH · GAMEPAD API · 数据仅在本页实时显示，不上传",
+                  ja: "INKUTECH REPAIR BENCH · GAMEPAD API · データはこのページ内でのみリアルタイム表示され、アップロードされません",
+                  en: "INKUTECH REPAIR BENCH · GAMEPAD API · Data is shown live on this page only — nothing is uploaded" },
+        note1: { zh: "<b>漂移判读</b>：静止时最大偏移半径 &lt; 0.10 正常；0.10–0.20 轻微漂移（游戏内加大死区可掩盖）；&gt; 0.20 明显漂移，建议更换摇杆模块。",
+                 ja: "<b>ドリフトの判定</b>：静止時の最大オフセット半径が 0.10 未満なら正常。0.10–0.20 は軽微なドリフト（ゲーム内のデッドゾーンを広げれば隠せる）。0.20 超は顕著なドリフトで、スティックモジュールの交換を推奨。",
+                 en: "<b>Reading drift</b>: at rest, a max offset radius under 0.10 is normal; 0.10–0.20 is minor drift (a larger in-game deadzone can mask it); over 0.20 is severe drift — replacing the stick module is recommended." },
+        note2: { zh: "<b>中心偏移 vs 抖动</b>：中心偏移大而抖动小，多是电位器磨损/回中不良；抖动 RMS 大，多是触点污染或模块老化跳变。",
+                 ja: "<b>中心オフセット vs 揺れ</b>：中心オフセットが大きく揺れが小さい場合は、ポテンショメータの摩耗やセンター戻り不良が多い。ジッター RMS が大きい場合は、接点の汚れやモジュールの劣化による値の跳ねが多い。",
+                 en: "<b>Center offset vs jitter</b>: a large center offset with little jitter usually means potentiometer wear or poor centering; a large jitter RMS usually means dirty contacts or an aging module with jumping values." },
+        note3: { zh: "<b>触摸原理</b>：扳机、摇杆帽、拇指休息区、A/B/X/Y 键面均为电容感应。扳机触摸靠内部弹簧把感应片连到主板触点——轻触无反应、按下才有反应，往往是这条接触链路（弹簧压力 / 触点氧化）出了问题，而不是感应电路损坏。",
+                 ja: "<b>タッチの仕組み</b>：トリガー、スティックキャップ、サムレスト、A/B/X/Y ボタン面はいずれも静電容量式。トリガーのタッチは内部のバネがセンサー片を基板接点につないで成立します。軽く触れても反応せず、押したときだけ反応する場合は、センサー回路の故障ではなく、この接触経路（バネ圧／接点の酸化）の問題であることがほとんどです。",
+                 en: "<b>How touch works</b>: the trigger, stick cap, thumb rest and A/B/X/Y button faces are all capacitive. Trigger touch relies on an internal spring connecting the sensing plate to a board contact — if a light touch gives no response but pressing does, the fault is usually in that contact chain (spring pressure / oxidized contacts), not the sensing circuit itself." },
+        note4: { zh: "<b>触摸计数</b>：清单里的数字是本次会话内该感应面被触摸命中的累计次数，反复轻触/松开可验证是否断续。",
+                 ja: "<b>タッチ回数</b>：リストの数字は、このセッション中にそのセンサー面がタッチを検出した累計回数です。軽く触れて離すのを繰り返せば、断続していないか確認できます。",
+                 en: "<b>Touch counts</b>: the number in the list is the cumulative count of touch hits on that surface during this session. Repeatedly touching and releasing verifies whether the contact is intermittent." },
+        note5: { zh: "<b>按下检测</b>：与触摸清单分开统计，数的是按键从未按下→按下的跳变次数：扳机要扣满、握把要握紧到触发、摇杆要按到底（L3/R3 点击）、A/B/X/Y 要实际按到底。只亮触摸不亮按下，多是按键行程/微动开关问题；按下无反应但触摸正常，则是按键开关本身或其走线。Menu / Meta 键绝大多数运行时不向网页暴露，本页不列入清单。",
+                 ja: "<b>押下検出</b>：タッチリストとは別に数え、ボタンが「未押下→押下」に変わった回数を数えます。トリガーは引き切り、グリップは作動するまで握り込み、スティックは底まで押し込み（L3/R3 クリック）、A/B/X/Y は実際に底まで押してください。タッチだけ点いて押下が点かない場合はボタンのストローク／マイクロスイッチの問題が多く、押下が無反応でタッチが正常ならボタンスイッチ自体かその配線です。Menu / Meta キーは大半のランタイムがウェブページに公開しないため、このページのリストには入れていません。",
+                 en: "<b>Press detection</b>: counted separately from the touch list — it counts transitions from not-pressed to pressed: pull the trigger fully, squeeze the grip until it actuates, click the stick all the way down (L3/R3), and press A/B/X/Y fully. If touch lights but press doesn't, it's usually a button-travel / microswitch issue; if press gives nothing while touch is fine, it's the button switch itself or its trace. The Menu / Meta buttons are not exposed to web pages by most runtimes, so they are not in the list." },
+        note6: { zh: "<b>只识别一边手柄时</b>：SteamVR 会话进行中，「全部已检测设备」区会列出运行时实际送进来的每个原始输入源（左右、profile、是否带 gamepad 数据及按键/轴数）。缺的那只不在列表里 = 运行时根本没送进来（手柄休眠/未被追踪，去 SteamVR 窗口唤醒）；在列表里但对应手柄卡片没读数 = 页面侧问题，断开重连一次会话。",
+                 ja: "<b>片方のコントローラーしか認識されないとき</b>：SteamVR セッション中、「検出された全デバイス」欄にはランタイムが実際に送ってきた生の入力ソース（左右、profile、gamepad データの有無、ボタン／軸数）が一覧表示されます。欠けている側がリストに無ければ、ランタイムがそもそも送ってきていません（コントローラーのスリープ／未トラッキング。SteamVR ウィンドウで起こしてください）。リストにあるのに対応するカードに読み取り値が無い場合はページ側の問題なので、セッションを切断して再接続してください。",
+                 en: "<b>When only one controller is recognized</b>: during a SteamVR session, the “All detected devices” section lists every raw input source the runtime actually delivered (handedness, profile, whether it carries gamepad data, and its button/axis counts). If the missing one isn't in the list, the runtime never sent it (controller asleep / not tracked — wake it in the SteamVR window). If it is in the list but its card shows no readings, it's a page-side issue — disconnect and reconnect the session." },
+        note7: { zh: "<b>浏览器差异</b>：触摸（touched）状态由 Gamepad API / WebXR 提供。Quest 头显浏览器、桌面 Chrome / Edge 直连手柄时走 Gamepad API；PC + SteamVR 时普通网页读不到手柄，必须用上方按钮走 WebXR 会话（头显只作中继放桌上）。个别浏览器只报 pressed 不报 touched 时，触摸清单会显示为不支持。",
+                 ja: "<b>ブラウザによる違い</b>：タッチ（touched）状態は Gamepad API / WebXR が提供します。Quest のブラウザや、デスクトップ Chrome / Edge の直接接続では Gamepad API 経由。PC + SteamVR では通常のウェブページからはコントローラーを読めないため、上のボタンから WebXR セッションを使う必要があります（ヘッドセットは中継として机に置くだけ）。pressed だけを報告し touched を報告しないブラウザでは、タッチリストは「非対応」と表示されます。",
+                 en: "<b>Browser differences</b>: the touch (touched) state comes from the Gamepad API / WebXR. The Quest browser and direct desktop Chrome / Edge connections use the Gamepad API; with PC + SteamVR a regular page can't read the controllers, so you must use the button above for a WebXR session (the headset just sits on the desk as a relay). On browsers that report pressed but not touched, the touch list shows as unsupported." },
+        note8: { zh: "<b>震动测试</b>：点手柄卡片下方的「震动测试」会向该手柄发送约 1.3 秒的强振动脉冲串，结果显示在按钮旁：送达、手柄无此接口、或被拒绝的报错原文。指令显示已送达但手柄不振，多为 VD / SteamVR 没有把网页的触觉反馈转发给手柄（游戏内振动正常不代表网页通道也通），其次才是马达或排线本身故障——可换直连（头显浏览器打开本页）再测一次区分。",
+                 ja: "<b>振動テスト</b>：コントローラーカード下の「振動テスト」を押すと、そのコントローラーへ約 1.3 秒の強い振動パルス列を送ります。結果はボタンの横に表示されます（到達／そのコントローラーにインターフェース無し／拒否されたエラーの原文）。指令が到達と表示されるのに振動しない場合、多くは VD / SteamVR がウェブページの触覚フィードバックをコントローラーへ転送していないためです（ゲーム内振動が正常でもウェブ経路が通るとは限りません）。次に考えられるのがモーターやフレキケーブル自体の故障で、直接接続（ヘッドセットのブラウザでこのページを開く）で再テストすれば切り分けできます。",
+                 en: "<b>Vibration test</b>: clicking “Vibration test” under a controller card sends that controller a ~1.3 s burst of strong pulses; the outcome appears next to the button — delivered, no haptic interface on that controller, or the raw rejection error. If it says delivered but the controller doesn't vibrate, it's usually VD / SteamVR not forwarding the web page's haptics to the controller (in-game vibration working doesn't mean the web path does); next most likely is the motor or flex cable itself — retest with a direct connection (open this page in the headset browser) to tell them apart." },
+        // connection pill
+        connNone: { zh: "未连接手柄", ja: "コントローラー未接続", en: "No controller connected" },
+        connCount: { zh: "已连接 {n} 个手柄", ja: "{n} 台のコントローラーが接続済み", en: "{n} controller(s) connected" },
+        connXRCount: { zh: "SteamVR · 已连接 {n} 个手柄", ja: "SteamVR · {n} 台接続中", en: "SteamVR · {n} controller(s) connected" },
+        connXRWait: { zh: "SteamVR 会话中（等待手柄）", ja: "SteamVR セッション中（コントローラー待ち）", en: "SteamVR session active (waiting for controllers)" },
+        connDemo: { zh: "演示模式（虚拟手柄）", ja: "デモモード（仮想コントローラー）", en: "Demo mode (virtual controllers)" },
+        // verdicts & advice
+        verdictUnmeasured: { zh: "未测量", ja: "未測定", en: "Not measured" },
+        verdictOk: { zh: "正常", ja: "正常", en: "Normal" },
+        verdictMinor: { zh: "轻微漂移", ja: "軽微なドリフト", en: "Minor drift" },
+        verdictSevere: { zh: "明显漂移", ja: "顕著なドリフト", en: "Severe drift" },
+        adviceOk: { zh: "静止偏移在正常范围内，回中与噪声都良好。",
+                    ja: "静止オフセットは正常範囲内で、センター戻りもノイズも良好です。",
+                    en: "Resting offset is within the normal range; centering and noise both look good." },
+        adviceMinorOffset: { zh: "主要是固定方向的中心偏移：多为电位器磨损或回中不良，加大游戏内死区可暂时掩盖，反复出现建议换模块。",
+                    ja: "主に一定方向への中心オフセットです。ポテンショメータの摩耗やセンター戻り不良が多く、ゲーム内のデッドゾーンを広げれば一時的に隠せますが、繰り返すようならモジュール交換を推奨します。",
+                    en: "Mainly a fixed-direction center offset: usually potentiometer wear or poor centering. A larger in-game deadzone can mask it for now; if it keeps recurring, replace the module." },
+        adviceMinorJitter: { zh: "主要是静止抖动：多为触点污染或模块老化跳变，清洁后复测，仍抖动建议换模块。",
+                    ja: "主に静止時の揺れです。接点の汚れやモジュールの劣化による跳ねが多く、清掃して再測定し、それでも揺れるならモジュール交換を推奨します。",
+                    en: "Mainly rest jitter: usually dirty contacts or an aging module with jumping values. Clean and re-measure; if it still jitters, replace the module." },
+        adviceSevere: { zh: "静止偏移已明显超出可用范围，建议更换摇杆模块后复测。",
+                    ja: "静止オフセットが使用可能な範囲を明らかに超えています。スティックモジュールを交換して再測定してください。",
+                    en: "Resting offset is clearly beyond the usable range. Replace the stick module and re-measure." },
+        unsupported: { zh: "不支持", ja: "非対応", en: "N/A" },
+        dirUp: { zh: "↑ 上 ", ja: "↑ 上 ", en: "↑ Up " },
+        dirDown: { zh: "↓ 下 ", ja: "↓ 下 ", en: "↓ Down " },
+        dirLeft: { zh: "← 左 ", ja: "← 左 ", en: "← Left " },
+        dirRight: { zh: "→ 右 ", ja: "→ 右 ", en: "→ Right " },
+        // button names (button matrix)
+        nameTrigger: { zh: "扳机 Trigger", ja: "トリガー Trigger", en: "Trigger" },
+        nameGrip: { zh: "握把 Grip", ja: "グリップ Grip", en: "Grip" },
+        nameTouchpad: { zh: "触控板 Touchpad", ja: "タッチパッド Touchpad", en: "Touchpad" },
+        nameStickBtn: { zh: "摇杆按下 Stick", ja: "スティック押し込み", en: "Thumbstick press" },
+        nameX: { zh: "X 键", ja: "X ボタン", en: "X button" },
+        nameA: { zh: "A 键", ja: "A ボタン", en: "A button" },
+        nameY: { zh: "Y 键", ja: "Y ボタン", en: "Y button" },
+        nameB: { zh: "B 键", ja: "B ボタン", en: "B button" },
+        nameThumbRest: { zh: "拇指休息 Thumb Rest", ja: "サムレスト Thumb Rest", en: "Thumb rest" },
+        nameMenu: { zh: "菜单 Menu", ja: "メニュー Menu", en: "Menu" },
+        nameMeta: { zh: "Meta / 系统", ja: "Meta / システム", en: "Meta / System" },
+        nameFallback: { zh: "按钮 {i}", ja: "ボタン {i}", en: "Button {i}" },
+        // touch checklist labels
+        tsTrigger: { zh: "扳机指位（食指轻放）", ja: "トリガー指置き（人差し指を軽く置く）", en: "Trigger rest (rest index finger lightly)" },
+        tsStick: { zh: "摇杆帽（拇指轻放）", ja: "スティックキャップ（親指を軽く置く）", en: "Stick cap (rest thumb lightly)" },
+        tsRest: { zh: "拇指休息区", ja: "サムレスト", en: "Thumb rest" },
+        tsX: { zh: "X 键面", ja: "X ボタン面", en: "X button face" },
+        tsA: { zh: "A 键面", ja: "A ボタン面", en: "A button face" },
+        tsY: { zh: "Y 键面", ja: "Y ボタン面", en: "Y button face" },
+        tsB: { zh: "B 键面", ja: "B ボタン面", en: "B button face" },
+        // press checklist labels
+        psTrigger: { zh: "扳机按下（扣满）", ja: "トリガー押下（引き切る）", en: "Trigger press (full pull)" },
+        psGrip: { zh: "握持按下（握紧）", ja: "グリップ押下（握り込む）", en: "Grip press (squeeze hard)" },
+        psStick: { zh: "摇杆按下", ja: "スティック押し込み", en: "Thumbstick press" },
+        psX: { zh: "X 键按下", ja: "X ボタンを押す", en: "Press X" },
+        psA: { zh: "A 键按下", ja: "A ボタンを押す", en: "Press A" },
+        psY: { zh: "Y 键按下", ja: "Y ボタンを押す", en: "Press Y" },
+        psB: { zh: "B 键按下", ja: "B ボタンを押す", en: "Press B" },
+        psMenuL: { zh: "Menu 键（若运行时提供）", ja: "Menu ボタン（ランタイムが提供する場合）", en: "Menu button (if the runtime exposes it)" },
+        psMeta: { zh: "Meta / 系统键（若运行时提供）", ja: "Meta / システムボタン（ランタイムが提供する場合）", en: "Meta / System button (if the runtime exposes it)" },
+        demoId: { zh: "演示虚拟手柄 Demo Virtual Controller", ja: "デモ用仮想コントローラー Demo Virtual Controller", en: "Demo Virtual Controller" },
+        // vibration messages
+        vibeDemo: { zh: "演示模式是虚拟手柄，没有真实振动马达。", ja: "デモモードは仮想コントローラーなので、実際の振動モーターはありません。", en: "Demo mode uses virtual controllers — there is no real vibration motor." },
+        vibeNoPad: { zh: "该侧手柄未连接，无法测试振动。", ja: "その側のコントローラーが未接続のため、振動をテストできません。", en: "That controller isn't connected, so vibration can't be tested." },
+        vibeSendingL: { zh: "正在向左手柄发送振动脉冲…", ja: "左コントローラーへ振動パルスを送信中…", en: "Sending vibration pulses to the left controller…" },
+        vibeSendingR: { zh: "正在向右手柄发送振动脉冲…", ja: "右コントローラーへ振動パルスを送信中…", en: "Sending vibration pulses to the right controller…" },
+        vibeOkXR: { zh: "振动指令已送达手柄（WebXR 通道），刚才应已强振动约 1.3 秒。若手柄完全没振，多为 VD / SteamVR 未转发网页触觉反馈，或该手柄马达 / 排线本身有问题。",
+                    ja: "振動指令はコントローラーに到達しました（WebXR 経由）。先ほど約 1.3 秒強く振動したはずです。まったく振動しなかった場合は、VD / SteamVR がウェブの触覚フィードバックを転送していないか、そのコントローラーのモーター／フレキケーブル自体の問題であることが多いです。",
+                    en: "The vibration command reached the controller (via WebXR) — it should just have vibrated strongly for about 1.3 s. If it didn't vibrate at all, VD / SteamVR most likely isn't forwarding web haptics, or that controller's motor / flex cable is faulty." },
+        vibeOkGP: { zh: "振动指令已送达手柄（Gamepad 通道），刚才应已强振动约 1.3 秒。若手柄完全没振，多为 VD / SteamVR 未转发网页触觉反馈，或该手柄马达 / 排线本身有问题。",
+                    ja: "振動指令はコントローラーに到達しました（Gamepad 経由）。先ほど約 1.3 秒強く振動したはずです。まったく振動しなかった場合は、VD / SteamVR がウェブの触覚フィードバックを転送していないか、そのコントローラーのモーター／フレキケーブル自体の問題であることが多いです。",
+                    en: "The vibration command reached the controller (via Gamepad) — it should just have vibrated strongly for about 1.3 s. If it didn't vibrate at all, VD / SteamVR most likely isn't forwarding web haptics, or that controller's motor / flex cable is faulty." },
+        vibeNoApi: { zh: "当前连接没有提供振动接口（vibrationActuator 不存在），这条通道测不了振动。",
+                     ja: "現在の接続は振動インターフェース（vibrationActuator）を提供していないため、この経路では振動をテストできません。",
+                     en: "The current connection exposes no vibration interface (no vibrationActuator), so vibration can't be tested over this path." },
+        vibeRejected: { zh: "振动指令被拒绝：{err}。把这行报错发我，我按它继续排。",
+                        ja: "振動指令が拒否されました：{err}。このエラー行を送ってくれれば、それに沿って切り分けを続けます。",
+                        en: "The vibration command was rejected: {err}. Send me this error line and I'll keep troubleshooting from it." },
+        vibeNoConfirm: { zh: "振动指令已发出，但没有收到执行确认。若手柄没振动，多为运行时（VD / SteamVR）未转发网页触觉反馈。",
+                         ja: "振動指令は送信されましたが、実行確認が返ってきませんでした。振動しなかった場合、多くはランタイム（VD / SteamVR）がウェブの触覚フィードバックを転送していないためです。",
+                         en: "The vibration command was sent but no execution confirmation came back. If the controller didn't vibrate, the runtime (VD / SteamVR) most likely isn't forwarding web haptics." },
+        // XR / SteamVR
+        xrConnect: { zh: "连接 SteamVR 手柄", ja: "SteamVR コントローラーを接続", en: "Connect SteamVR controllers" },
+        xrDisconnect: { zh: "断开 SteamVR", ja: "SteamVR を切断", en: "Disconnect SteamVR" },
+        xrStatusNone: { zh: "尚未连接 SteamVR。", ja: "SteamVR はまだ接続されていません。", en: "SteamVR not connected yet." },
+        xrEnded: { zh: "SteamVR 会话已结束。", ja: "SteamVR セッションが終了しました。", en: "The SteamVR session has ended." },
+        xrUnsupported: { zh: "当前浏览器不支持 WebXR：请在 PC 上用 Chrome / Edge 打开本页。",
+                         ja: "このブラウザは WebXR に対応していません。PC の Chrome / Edge でこのページを開いてください。",
+                         en: "This browser doesn't support WebXR: open this page in Chrome / Edge on a PC." },
+        xrRequesting: { zh: "正在请求 VR 会话…请确认 SteamVR 已启动、Link 已连接。",
+                        ja: "VR セッションをリクエスト中…SteamVR が起動し、Link が接続されているか確認してください。",
+                        en: "Requesting a VR session… make sure SteamVR is running and Link is connected." },
+        xrConnected: { zh: "已进入 SteamVR 会话：头显放桌上即可，看着显示器操作手柄。若手柄无读数，先在 SteamVR 桌面窗口确认手柄已连接、再按一下任意键唤醒。",
+                       ja: "SteamVR セッションに入りました。ヘッドセットは机に置いたままで、モニターを見ながらコントローラーを操作してください。読み取り値が出ない場合は、SteamVR のデスクトップウィンドウでコントローラーの接続を確認し、任意のボタンを押して起こしてください。",
+                       en: "In a SteamVR session: leave the headset on the desk and operate the controllers while watching the monitor. If a controller shows no readings, first confirm it's connected in the SteamVR desktop window, then press any button to wake it." },
+        xrFailed: { zh: "会话启动失败：请先启动 SteamVR（并把 SteamVR 设为当前 OpenXR 运行时）、确认 Link 已连接后再试。",
+                    ja: "セッションの開始に失敗しました。SteamVR を起動し（現在の OpenXR ランタイムに SteamVR を設定）、Link の接続を確認してから再試行してください。",
+                    en: "Failed to start the session: start SteamVR (and set it as the current OpenXR runtime), confirm Link is connected, then try again." },
+        xrNoWebXRHint: { zh: "提示：当前浏览器没有 WebXR，SteamVR 通道不可用；可用 Quest 头显浏览器打开本页，或先用演示模式预览。",
+                         ja: "ヒント：このブラウザには WebXR が無いため SteamVR 経路は使えません。Quest のブラウザでこのページを開くか、まずデモモードでプレビューしてください。",
+                         en: "Note: this browser has no WebXR, so the SteamVR path is unavailable. Open this page in the Quest browser, or preview with demo mode first." },
+        // raw device list / XR diagnostics
+        rawEmpty: { zh: "尚未检测到任何 Gamepad 设备。", ja: "Gamepad デバイスはまだ検出されていません。", en: "No Gamepad device detected yet." },
+        rawXrHead: { zh: "XR 原始输入源诊断（session.inputSources，共 {n} 个）",
+                     ja: "XR 生入力ソース診断（session.inputSources、計 {n} 件）",
+                     en: "XR raw input source diagnostics (session.inputSources, {n} total)" },
+        rawXrEmpty: { zh: "运行时尚未送入任何输入源——缺手柄时先看这里：列表里没有的那只，就是运行时没送进来。",
+                      ja: "ランタイムはまだ入力ソースを送ってきていません。コントローラーが欠けているときはまずここを確認：リストに無い側は、ランタイムが送ってきていない側です。",
+                      en: "The runtime hasn't delivered any input sources yet — when a controller is missing, look here first: whichever one isn't in the list is the one the runtime never sent." },
+        rawXrSource: { zh: "源 {i} · handedness: {h} · profile: {p} · gamepad: {g}",
+                       ja: "ソース {i} · handedness: {h} · profile: {p} · gamepad: {g}",
+                       en: "Source {i} · handedness: {h} · profile: {p} · gamepad: {g}" },
+        rawGpYes: { zh: "有（buttons {b} · axes {a}）", ja: "あり（buttons {b} · axes {a}）", en: "yes (buttons {b} · axes {a})" },
+        rawGpNo: { zh: "无", ja: "なし", en: "none" },
+        rawNoProfile: { zh: "（无 profile）", ja: "(profile なし)", en: "(no profile)" },
+        rawNoId: { zh: "（无 ID）", ja: "(ID なし)", en: "(no ID)" },
+        rawBtnLegend: { zh: "P=按下 t=触摸", ja: "P=押下 t=タッチ", en: "P=pressed t=touched" }
+      };
+
+      var LANGS = ["zh", "ja", "en"];
+      var LANG_KEY = "quest-tester-lang";
+      var lang = "zh";
+      try {
+        var savedLang = window.localStorage.getItem(LANG_KEY);
+        if (savedLang && LANGS.indexOf(savedLang) >= 0) lang = savedLang;
+      } catch (e) { /* storage unavailable: session-only */ }
+
+      function t(key) {
+        var entry = I18N[key];
+        if (!entry) return key;
+        return entry[lang] || entry.zh;
+      }
+      function tf(key, params) {
+        var s = t(key);
+        if (params) {
+          Object.keys(params).forEach(function (k) {
+            s = s.split("{" + k + "}").join(String(params[k]));
+          });
+        }
+        return s;
+      }
+
+      function applyStatic() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          el.innerHTML = t(el.getAttribute("data-i18n-html"));
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+        });
+        document.title = t("docTitle");
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : lang === "ja" ? "ja" : "en";
+        document.querySelectorAll(".lang-switch button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+        });
+      }
 
       var MEASURE_MS = 10000;
       var TRAIL_MAX = 420;
@@ -517,6 +795,9 @@
           measuring: false,
           samples: [],
           result: null,
+          verdictKey: null,      // "ok" | "minor" | "severe"
+          adviceKey: null,
+          vibeMsg: null,         // {key, params} last vibration status message
           btnCells: [],          // built DOM per button index
           touchRows: {},         // btnIndex -> li element
           pressRows: {}          // btnIndex -> li element
@@ -528,68 +809,79 @@
 
       // ---------- button naming ----------
       function btnName(idx, side) {
-        var names = {
-          0: "扳机 Trigger",
-          1: "握把 Grip",
-          2: "触控板 Touchpad",
-          3: "摇杆按下 Stick",
-          4: side === "L" ? "X 键" : "A 键",
-          5: side === "L" ? "Y 键" : "B 键",
-          6: "拇指休息 Thumb Rest",
-          7: side === "L" ? "菜单 Menu" : "Meta / 系统"
-        };
-        return names[idx] || ("按钮 " + idx);
+        switch (idx) {
+          case 0: return t("nameTrigger");
+          case 1: return t("nameGrip");
+          case 2: return t("nameTouchpad");
+          case 3: return t("nameStickBtn");
+          case 4: return t(side === "L" ? "nameX" : "nameA");
+          case 5: return t(side === "L" ? "nameY" : "nameB");
+          case 6: return t("nameThumbRest");
+          case 7: return t(side === "L" ? "nameMenu" : "nameMeta");
+          default: return tf("nameFallback", { i: idx });
+        }
       }
-      // capacitive surfaces checked in the touch checklist: [btnIndex, label]
+      // capacitive surfaces checked in the touch checklist: [btnIndex, labelKey]
       function touchSurfaces(side) {
         return [
-          [0, "扳机指位（食指轻放）"],
-          [3, "摇杆帽（拇指轻放）"],
-          [6, "拇指休息区"],
-          [4, side === "L" ? "X 键面" : "A 键面"],
-          [5, side === "L" ? "Y 键面" : "B 键面"]
+          [0, "tsTrigger"],
+          [3, "tsStick"],
+          [6, "tsRest"],
+          [4, side === "L" ? "tsX" : "tsA"],
+          [5, side === "L" ? "tsY" : "tsB"]
         ];
       }
-      // physical presses checked in the press checklist: [btnIndex, label, optional]
+      // physical presses checked in the press checklist: [btnIndex, labelKey, optional]
       // The optional Menu row (buttons[7] in this page's naming) is only shown
       // when the connected source actually exposes that many buttons; the
       // Meta/system button is essentially never exposed to web pages.
       function pressSurfaces(side) {
         return [
-          [0, "扳机按下（扣满）", false],
-          [1, "握持按下（握紧）", false],
-          [3, "摇杆按下", false],
-          [4, side === "L" ? "X 键按下" : "A 键按下", false],
-          [5, side === "L" ? "Y 键按下" : "B 键按下", false],
-          [7, (side === "L" ? "Menu 键" : "Meta / 系统键") + "（若运行时提供）", true]
+          [0, "psTrigger", false],
+          [1, "psGrip", false],
+          [3, "psStick", false],
+          [4, side === "L" ? "psX" : "psA", false],
+          [5, side === "L" ? "psY" : "psB", false],
+          [7, side === "L" ? "psMenuL" : "psMeta", true]
         ];
       }
 
       // ---------- build touch checklist rows ----------
-      Object.keys(slots).forEach(function (k) {
-        var slot = slots[k];
+      function buildRows(slot) {
         var ul = q(slot, "touchlist");
+        ul.innerHTML = "";
+        slot.touchRows = {};
         touchSurfaces(slot.side).forEach(function (pair) {
           var li = document.createElement("li");
           li.innerHTML = '<span class="box">✓</span><span></span><span class="cnt"></span>';
-          li.children[1].textContent = pair[1];
+          li.children[1].textContent = t(pair[1]);
           ul.appendChild(li);
           slot.touchRows[pair[0]] = li;
         });
         var pul = q(slot, "presslist");
+        pul.innerHTML = "";
+        slot.pressRows = {};
         pressSurfaces(slot.side).forEach(function (pair) {
           var li = document.createElement("li");
           li.innerHTML = '<span class="box">✓</span><span></span><span class="cnt"></span>';
-          li.children[1].textContent = pair[1];
+          li.children[1].textContent = t(pair[1]);
           if (pair[2]) li.style.display = "none"; // optional row: revealed only when the source exposes it
           pul.appendChild(li);
           slot.pressRows[pair[0]] = li;
         });
+      }
+      Object.keys(slots).forEach(function (k) {
+        var slot = slots[k];
+        buildRows(slot);
         q(slot, "btn-trail").addEventListener("click", function () { slot.trail = []; });
         q(slot, "btn-vibe").addEventListener("click", function () { vibrate(slot); });
       });
 
       // ---------- haptics ----------
+      function setVibe(slot, key, params) {
+        slot.vibeMsg = { key: key, params: params || null };
+        q(slot, "vibe-status").textContent = params ? tf(key, params) : t(key);
+      }
       // Fire one strong pulse on a gamepad object and record the outcome on the slot.
       // Returns true when a haptic interface existed (even if the promise later rejects).
       function firePulse(gp, slot) {
@@ -620,11 +912,10 @@
 
       function vibrate(slot) {
         if (slot.vibing) return;
-        var status = q(slot, "vibe-status");
         var btn = q(slot, "btn-vibe");
-        if (demoOn) { status.textContent = "演示模式是虚拟手柄，没有真实振动马达。"; return; }
+        if (demoOn) { setVibe(slot, "vibeDemo"); return; }
         var gpNow = (xrSession && xrRaw[slot.side]) || currentGamepad(slot);
-        if (!gpNow) { status.textContent = "该侧手柄未连接，无法测试振动。"; return; }
+        if (!gpNow) { setVibe(slot, "vibeNoPad"); return; }
 
         slot.vibing = true;
         slot.hapticOk = false;
@@ -633,8 +924,8 @@
         slot.hapticUntil = performance.now() + 1300;
         slot.hapticLast = 0;
         btn.disabled = true;
-        btn.textContent = "振动中…";
-        status.textContent = "正在向" + (slot.side === "L" ? "左" : "右") + "手柄发送振动脉冲…";
+        btn.textContent = t("btnVibing");
+        setVibe(slot, slot.side === "L" ? "vibeSendingL" : "vibeSendingR");
 
         // Immediate attempt on the freshest object we have. While an XR session is
         // active, onXRFrame keeps re-firing with each frame's own gamepad object
@@ -651,16 +942,16 @@
         setTimeout(function () {
           slot.vibing = false;
           btn.disabled = false;
-          btn.textContent = "震动测试";
+          btn.textContent = t("btnVibe");
           if (slot.hapticOk) {
-            status.textContent = "振动指令已送达手柄" + (xrSession ? "（WebXR 通道）" : "（Gamepad 通道）") + "，刚才应已强振动约 1.3 秒。若手柄完全没振，多为 VD / SteamVR 未转发网页触觉反馈，或该手柄马达 / 排线本身有问题。";
+            setVibe(slot, xrSession ? "vibeOkXR" : "vibeOkGP");
           } else if (!slot.hapticTried) {
-            status.textContent = "当前连接没有提供振动接口（vibrationActuator 不存在），这条通道测不了振动。";
+            setVibe(slot, "vibeNoApi");
           } else if (slot.hapticErr) {
             var e = slot.hapticErr;
-            status.textContent = "振动指令被拒绝：" + (e.name || "Error") + (e.message ? " · " + e.message : "") + "。把这行报错发我，我按它继续排。";
+            setVibe(slot, "vibeRejected", { err: (e.name || "Error") + (e.message ? " · " + e.message : "") });
           } else {
-            status.textContent = "振动指令已发出，但没有收到执行确认。若手柄没振动，多为运行时（VD / SteamVR）未转发网页触觉反馈。";
+            setVibe(slot, "vibeNoConfirm");
           }
         }, 1550);
       }
@@ -674,16 +965,16 @@
       // ---------- demo (virtual) controller ----------
       var demoT0 = performance.now();
       function demoPad(side, now) {
-        var t = (now - demoT0) / 1000;
+        var tsec = (now - demoT0) / 1000;
         var s = side === "L" ? 0 : 2.4;
         // resting drift: fixed offset + wander + noise
         var cx = side === "L" ? 0.13 : 0.03;
         var cy = side === "L" ? -0.07 : 0.02;
-        var wx = Math.sin(t * 0.6 + s) * 0.03, wy = Math.cos(t * 0.45 + s) * 0.03;
+        var wx = Math.sin(tsec * 0.6 + s) * 0.03, wy = Math.cos(tsec * 0.45 + s) * 0.03;
         var nx = (Math.random() - 0.5) * 0.012, ny = (Math.random() - 0.5) * 0.012;
         var x = cx + wx + nx, y = cy + wy + ny;
         // every ~14s, sweep the stick in a circle for 3s (reach demo)
-        var phase = (t + (side === "L" ? 0 : 7)) % 14;
+        var phase = (tsec + (side === "L" ? 0 : 7)) % 14;
         if (phase > 10 && phase < 13) {
           var a = (phase - 10) / 3 * Math.PI * 2;
           x = Math.cos(a) * 0.95; y = Math.sin(a) * 0.95;
@@ -691,16 +982,16 @@
         var buttons = [];
         for (var i = 0; i < 8; i++) buttons.push({ pressed: false, touched: false, value: 0 });
         // cycle touch surfaces every 2.2s
-        var surf = [0, 3, 6, 4, 5][Math.floor(t / 2.2 + (side === "L" ? 0 : 2)) % 5];
+        var surf = [0, 3, 6, 4, 5][Math.floor(tsec / 2.2 + (side === "L" ? 0 : 2)) % 5];
         buttons[surf].touched = true;
         buttons[0].value = surf === 0 ? 0.25 : 0;
         // occasional full trigger press
-        if (Math.floor(t / 6.6) % 2 === 1 && surf === 0) { buttons[0].pressed = true; buttons[0].value = 1; }
-        if (Math.floor(t / 9) % 3 === 2) { buttons[1].value = 0.6; buttons[1].pressed = buttons[1].value > 0.5; }
+        if (Math.floor(tsec / 6.6) % 2 === 1 && surf === 0) { buttons[0].pressed = true; buttons[0].value = 1; }
+        if (Math.floor(tsec / 9) % 3 === 2) { buttons[1].value = 0.6; buttons[1].pressed = buttons[1].value > 0.5; }
         // occasional thumbstick click (L3/R3, buttons[3])
-        if (Math.floor(t / 8) % 3 === 1) { buttons[3].pressed = true; buttons[3].touched = true; buttons[3].value = 1; }
+        if (Math.floor(tsec / 8) % 3 === 1) { buttons[3].pressed = true; buttons[3].touched = true; buttons[3].value = 1; }
         return {
-          id: "演示虚拟手柄 Demo Virtual Controller (" + (side === "L" ? "Left" : "Right") + ")",
+          id: t("demoId") + " (" + (side === "L" ? "Left" : "Right") + ")",
           index: side === "L" ? 90 : 91,
           axes: [0, 0, x, y],
           buttons: buttons,
@@ -903,7 +1194,7 @@
         // reach
         var reachEl = q(slot, "reach");
         var dirs = { up: slot.reach.up, down: slot.reach.down, left: slot.reach.left, right: slot.reach.right };
-        var arrows = { up: "↑ 上 ", down: "↓ 下 ", left: "← 左 ", right: "→ 右 " };
+        var arrows = { up: t("dirUp"), down: t("dirDown"), left: t("dirLeft"), right: t("dirRight") };
         reachEl.querySelectorAll("span").forEach(function (sp) {
           var dir = sp.getAttribute("data-dir");
           sp.textContent = arrows[dir] + dirs[dir].toFixed(2);
@@ -929,7 +1220,7 @@
           li.classList.toggle("na", !supported);
           li.classList.toggle("hit", (slot.touchSeen[idx] || 0) > 0);
           li.classList.toggle("live", !!slot.touchLive[idx]);
-          li.querySelector(".cnt").textContent = !supported ? "不支持" : ("× " + (slot.touchSeen[idx] || 0));
+          li.querySelector(".cnt").textContent = !supported ? t("unsupported") : ("× " + (slot.touchSeen[idx] || 0));
         });
 
         // press checklist
@@ -941,13 +1232,35 @@
           li.classList.toggle("na", !supported);
           li.classList.toggle("hit", (slot.pressSeen[idx] || 0) > 0);
           li.classList.toggle("live", !!slot.pressLive[idx]);
-          li.querySelector(".cnt").textContent = !supported ? "不支持" : ("× " + (slot.pressSeen[idx] || 0));
+          li.querySelector(".cnt").textContent = !supported ? t("unsupported") : ("× " + (slot.pressSeen[idx] || 0));
         });
       }
 
       function renderOffline(slot) {
         slot.el.classList.add("off");
         q(slot, "padid").textContent = "";
+      }
+
+      // ---------- measurement result rendering (language-aware) ----------
+      function renderResult(s) {
+        var v = q(s, "verdict");
+        if (!s.result) {
+          v.textContent = t("verdictUnmeasured");
+          v.className = "verdict";
+          q(s, "result").classList.remove("show");
+          return;
+        }
+        var r = s.result;
+        q(s, "res-offset").textContent = r.offset.toFixed(3) + tf("resOffsetFmt", { x: fmt(r.avgX), y: fmt(r.avgY) });
+        q(s, "res-max").textContent = r.maxR.toFixed(3);
+        q(s, "res-rms").textContent = r.rms.toFixed(3);
+        q(s, "res-out").textContent = r.outPct.toFixed(1) + "%";
+        q(s, "res-n").textContent = String(r.n);
+        q(s, "result").classList.add("show");
+        if (s.verdictKey === "ok") { v.textContent = t("verdictOk"); v.className = "verdict ok"; }
+        else if (s.verdictKey === "minor") { v.textContent = t("verdictMinor"); v.className = "verdict warn"; }
+        else { v.textContent = t("verdictSevere"); v.className = "verdict bad"; }
+        q(s, "res-advice").textContent = s.adviceKey ? t(s.adviceKey) : "";
       }
 
       // ---------- measurement ----------
@@ -966,13 +1279,13 @@
           if (s.srcIndex !== null) { s.measuring = true; s.samples = []; }
         });
         btnMeasure.disabled = true;
-        btnMeasure.textContent = "测量中… 请勿触碰摇杆";
+        btnMeasure.textContent = t("btnMeasuring");
         progress.classList.add("show");
       }
       function finishMeasure() {
         measuring = false;
         btnMeasure.disabled = false;
-        btnMeasure.textContent = "开始静止测量（10 秒）";
+        btnMeasure.textContent = t("btnMeasure");
         progress.classList.remove("show");
         progressBar.style.width = "0%";
         [slots.L, slots.R].forEach(function (s) {
@@ -994,27 +1307,17 @@
           var offset = Math.sqrt(avgX * avgX + avgY * avgY);
           s.result = { avgX: avgX, avgY: avgY, maxR: maxR, rms: rms, offset: offset, outPct: (out / n) * 100, n: n };
 
-          q(s, "res-offset").textContent = offset.toFixed(3) + "（x " + fmt(avgX) + ", y " + fmt(avgY) + "）";
-          q(s, "res-max").textContent = maxR.toFixed(3);
-          q(s, "res-rms").textContent = rms.toFixed(3);
-          q(s, "res-out").textContent = s.result.outPct.toFixed(1) + "%";
-          q(s, "res-n").textContent = String(n);
-          q(s, "result").classList.add("show");
-
-          var v = q(s, "verdict");
-          var advice = q(s, "res-advice");
           if (maxR < 0.10) {
-            v.textContent = "正常"; v.className = "verdict ok";
-            advice.textContent = "静止偏移在正常范围内，回中与噪声都良好。";
+            s.verdictKey = "ok";
+            s.adviceKey = "adviceOk";
           } else if (maxR <= 0.20) {
-            v.textContent = "轻微漂移"; v.className = "verdict warn";
-            advice.textContent = offset > rms * 2
-              ? "主要是固定方向的中心偏移：多为电位器磨损或回中不良，加大游戏内死区可暂时掩盖，反复出现建议换模块。"
-              : "主要是静止抖动：多为触点污染或模块老化跳变，清洁后复测，仍抖动建议换模块。";
+            s.verdictKey = "minor";
+            s.adviceKey = offset > rms * 2 ? "adviceMinorOffset" : "adviceMinorJitter";
           } else {
-            v.textContent = "明显漂移"; v.className = "verdict bad";
-            advice.textContent = "静止偏移已明显超出可用范围，建议更换摇杆模块后复测。";
+            s.verdictKey = "severe";
+            s.adviceKey = "adviceSevere";
           }
+          renderResult(s);
         });
       }
 
@@ -1031,16 +1334,15 @@
           s.trail = []; s.hist = []; s.restPeak = 0;
           s.reach = { up: 0, down: 0, left: 0, right: 0 };
           s.touchSeen = {}; s.pressSeen = {}; s.result = null;
-          q(s, "result").classList.remove("show");
-          var v = q(s, "verdict");
-          v.textContent = "未测量"; v.className = "verdict";
+          s.verdictKey = null; s.adviceKey = null;
+          renderResult(s);
         });
       });
       var btnDemo = document.getElementById("btn-demo");
       btnDemo.addEventListener("click", function () {
         demoOn = !demoOn;
         btnDemo.setAttribute("aria-pressed", demoOn ? "true" : "false");
-        btnDemo.textContent = demoOn ? "演示模式（开）" : "演示模式";
+        btnDemo.textContent = demoOn ? t("btnDemoOn") : t("btnDemo");
         if (demoOn) demoT0 = performance.now();
       });
 
@@ -1055,8 +1357,9 @@
       var xrGL = null;
       var btnXR = document.getElementById("btn-xr");
       var xrStatus = document.getElementById("xr-status");
+      var xrStatusKey = "xrStatusNone";
 
-      function setXRStatus(t) { if (xrStatus) xrStatus.textContent = t; }
+      function setXRStatus(key) { xrStatusKey = key; if (xrStatus) xrStatus.textContent = t(key); }
 
       function xrSnapshot(src, side) {
         var g = src.gamepad;
@@ -1095,7 +1398,7 @@
           var ds = srcs[d];
           xrDiag.push({
             handedness: ds.handedness || "none",
-            profile: (ds.profiles && ds.profiles[0]) || "(无 profile)",
+            profile: (ds.profiles && ds.profiles[0]) || t("rawNoProfile"),
             hasGamepad: !!ds.gamepad,
             btnCount: ds.gamepad && ds.gamepad.buttons ? ds.gamepad.buttons.length : 0,
             axesCount: ds.gamepad && ds.gamepad.axes ? ds.gamepad.axes.length : 0
@@ -1127,18 +1430,18 @@
         xrPads = { L: null, R: null };
         xrRaw = { L: null, R: null };
         xrDiag = [];
-        if (btnXR) btnXR.textContent = "连接 SteamVR 手柄";
-        setXRStatus("SteamVR 会话已结束。");
+        if (btnXR) btnXR.textContent = t("xrConnect");
+        setXRStatus("xrEnded");
       }
 
       function startXR() {
         if (xrSession) { xrSession.end(); return; }
         if (!("xr" in navigator) || !navigator.xr) {
-          setXRStatus("当前浏览器不支持 WebXR：请在 PC 上用 Chrome / Edge 打开本页。");
+          setXRStatus("xrUnsupported");
           return;
         }
         btnXR.disabled = true;
-        setXRStatus("正在请求 VR 会话…请确认 SteamVR 已启动、Link 已连接。");
+        setXRStatus("xrRequesting");
         navigator.xr.isSessionSupported("immersive-vr").then(function (ok) {
           if (!ok) throw new Error("unsupported");
           return navigator.xr.requestSession("immersive-vr", { optionalFeatures: ["local", "local-floor"] });
@@ -1154,33 +1457,35 @@
           }
           session.requestAnimationFrame(onXRFrame);
           btnXR.disabled = false;
-          btnXR.textContent = "断开 SteamVR";
-          setXRStatus("已进入 SteamVR 会话：头显放桌上即可，看着显示器操作手柄。若手柄无读数，先在 SteamVR 桌面窗口确认手柄已连接、再按一下任意键唤醒。");
+          btnXR.textContent = t("xrDisconnect");
+          setXRStatus("xrConnected");
         }).catch(function () {
           btnXR.disabled = false;
-          setXRStatus("会话启动失败：请先启动 SteamVR（并把 SteamVR 设为当前 OpenXR 运行时）、确认 Link 已连接后再试。");
+          setXRStatus("xrFailed");
         });
       }
       if (btnXR) btnXR.addEventListener("click", startXR);
-      if (!("xr" in navigator)) setXRStatus("提示：当前浏览器没有 WebXR，SteamVR 通道不可用；可用 Quest 头显浏览器打开本页，或先用演示模式预览。");
+      if (!("xr" in navigator)) setXRStatus("xrNoWebXRHint");
 
       // ---------- raw list ----------
       var rawList = document.getElementById("raw-list");
       var rawTick = 0;
       function renderRaw(inputs) {
         if ((rawTick++ % 20) !== 0) return; // ~3x/sec
-        if (!inputs.length && !xrSession) { rawList.textContent = "尚未检测到任何 Gamepad 设备。"; return; }
+        if (!inputs.length && !xrSession) { rawList.textContent = t("rawEmpty"); return; }
         rawList.innerHTML = "";
         if (xrSession) {
           var head = document.createElement("div");
           head.className = "gp";
-          var headLines = ["XR 原始输入源诊断（session.inputSources，共 " + xrDiag.length + " 个）"];
+          var headLines = [tf("rawXrHead", { n: xrDiag.length })];
           if (!xrDiag.length) {
-            headLines.push("运行时尚未送入任何输入源——缺手柄时先看这里：列表里没有的那只，就是运行时没送进来。");
+            headLines.push(t("rawXrEmpty"));
           }
           xrDiag.forEach(function (s, i) {
-            headLines.push("源 " + i + " · handedness: " + s.handedness + " · profile: " + s.profile +
-              " · gamepad: " + (s.hasGamepad ? ("有（buttons " + s.btnCount + " · axes " + s.axesCount + "）") : "无"));
+            headLines.push(tf("rawXrSource", {
+              i: i, h: s.handedness, p: s.profile,
+              g: s.hasGamepad ? tf("rawGpYes", { b: s.btnCount, a: s.axesCount }) : t("rawGpNo")
+            }));
           });
           head.innerHTML = '<div class="axes-line"></div>';
           head.children[0].textContent = headLines.join("\n");
@@ -1195,12 +1500,46 @@
             return (b.pressed ? "P" : b.touched ? "t" : "·") + (b.value || 0).toFixed(2);
           }).join(" ");
           div.innerHTML = '<div></div><div class="axes-line"></div><div class="axes-line"></div>';
-          div.children[0].textContent = "#" + gp.index + " · " + (gp.id || "(无 ID)") + " · mapping: " + (gp.mapping || "-");
+          div.children[0].textContent = "#" + gp.index + " · " + (gp.id || t("rawNoId")) + " · mapping: " + (gp.mapping || "-");
           div.children[1].textContent = "axes[" + (gp.axes || []).length + "]: " + axesStr;
-          div.children[2].textContent = "buttons[" + (gp.buttons || []).length + "] (P=按下 t=触摸): " + btnStr;
+          div.children[2].textContent = "buttons[" + (gp.buttons || []).length + "] (" + t("rawBtnLegend") + "): " + btnStr;
           rawList.appendChild(div);
         });
       }
+
+      // ---------- language switching ----------
+      // Re-render every language-dependent dynamic label from current state,
+      // without touching detection state or counts.
+      function refreshDynamicLabels() {
+        [slots.L, slots.R].forEach(function (s) {
+          buildRows(s);              // checklist labels (hit/live classes re-applied next frame)
+          s.btnCells = [];           // button-matrix cells rebuilt next frame with new names
+          renderResult(s);           // verdict + result table + advice
+          if (s.vibeMsg) {
+            q(s, "vibe-status").textContent = s.vibeMsg.params ? tf(s.vibeMsg.key, s.vibeMsg.params) : t(s.vibeMsg.key);
+          }
+          if (!s.vibing) q(s, "btn-vibe").textContent = t("btnVibe");
+        });
+        if (!measuring) btnMeasure.textContent = t("btnMeasure");
+        btnDemo.textContent = demoOn ? t("btnDemoOn") : t("btnDemo");
+        if (btnXR) btnXR.textContent = xrSession ? t("xrDisconnect") : t("xrConnect");
+        if (xrStatus) xrStatus.textContent = t(xrStatusKey);
+        rawTick = 0; // force the raw list to re-render on the next frame
+      }
+
+      function setLang(next) {
+        if (LANGS.indexOf(next) < 0) return;
+        lang = next;
+        try { window.localStorage.setItem(LANG_KEY, next); } catch (e) { /* session-only */ }
+        applyStatic();
+        refreshDynamicLabels();
+      }
+      document.querySelectorAll(".lang-switch button").forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+      });
+      // initial paint in the saved (or default zh) language
+      applyStatic();
+      refreshDynamicLabels();
 
       // ---------- main loop ----------
       var frames = 0, hzT0 = performance.now();
@@ -1247,9 +1586,9 @@
         var nConn = inputs.length;
         pillConn.classList.toggle("on", nConn > 0 && !demoOn);
         pillConn.classList.toggle("demo", demoOn);
-        connText.textContent = demoOn ? "演示模式（虚拟手柄）"
-          : xrSession ? (nConn > 0 ? "SteamVR · 已连接 " + nConn + " 个手柄" : "SteamVR 会话中（等待手柄）")
-          : (nConn > 0 ? "已连接 " + nConn + " 个手柄" : "未连接手柄");
+        connText.textContent = demoOn ? t("connDemo")
+          : xrSession ? (nConn > 0 ? tf("connXRCount", { n: nConn }) : t("connXRWait"))
+          : (nConn > 0 ? tf("connCount", { n: nConn }) : t("connNone"));
 
         // measurement progress
         if (measuring) {
